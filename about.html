@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23f59e0b' stroke-width='2.5' viewBox='0 0 24 24'><path stroke-linecap='round' stroke-linejoin='round' d='M13 10V3L4 14h7v7l9-11h-7z'></path></svg>">
+    <title>Woolly Wonders | Fiber Art Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            light: '#FDF8F3',
+                            dark: '#1A1714',
+                            accent: '#D97706', // Amber-600
+                            soft: '#EED9C4'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .dropdown:hover .dropdown-menu { display: block; }
+        .glass { backdrop-filter: blur(12px); background: rgba(255, 255, 255, 0.7); }
+        .dark .glass { background: rgba(26, 23, 20, 0.8); border-color: #333; }
+        [dir="rtl"] .ml-auto { margin-right: auto; margin-left: 0; }
+    </style>
+</head>
+<body class="bg-brand-light dark:bg-brand-dark text-stone-800 dark:text-stone-200 transition-colors duration-300">
+
+      <nav class="glass sticky top-0 z-50 border-b border-stone-200 dark:border-stone-800">
+        <div class="max-w-7xl mx-auto px-4 xl:px-8 h-20 flex items-center justify-between">
+    
+    <a href="index.html" class="flex-shrink-0">
+    <div class="flex items-center gap-2 md:gap-3 group cursor-pointer">
+        <div class="relative flex items-center justify-center">
+            <div class="w-9 h-9 md:w-10 md:h-10 bg-brand-accent rounded-full flex items-center justify-center shadow-lg group-hover:rotate-12 transition-transform duration-300">
+                <svg class="w-5 h-5 md:w-6 md:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>
+            </div>
+        </div>
+
+        <span class="hidden min-[360px]:block text-xl md:text-2xl font-bold font-serif text-stone-900 dark:text-white tracking-tight">
+            Woolly<span class="text-brand-accent italic font-medium ml-1">Wonders</span>
+        </span>
+    </div>
+</a>
+
+   <div id="nav-menu" class="hidden lg:flex items-center lg:space-x-4 xl:space-x-7 rtl:space-x-reverse text-sm xl:text-base font-medium">
+    <a href="index.html" class="nav-link hover:text-brand-accent transition-colors">Home</a>
+    <a href="home2.html" class="nav-link hover:text-brand-accent transition-colors">Home2</a>
+    <a href="about.html" class="nav-link hover:text-brand-accent transition-colors">Aboutsus</a>
+    <a href="course.html" class="nav-link hover:text-brand-accent transition-colors">Course</a>
+    <a href="pricing.html" class="nav-link hover:text-brand-accent transition-colors">Pricing</a>
+    <a href="contact.html" class="nav-link hover:text-brand-accent transition-colors">Contact</a>
+    
+    <div class="relative dropdown group py-2">
+        <button id="dashboard-btn" class="flex items-center gap-1 hover:text-brand-accent transition-colors">
+            Dashboard 
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+        </button>
+        <div class="dropdown-menu hidden absolute top-full left-0 w-44 bg-white dark:bg-stone-900 shadow-2xl rounded-xl py-2 border border-stone-100 dark:border-stone-800 mt-1">
+            <a href="user.html" class="nav-link block px-5 py-2.5 hover:bg-stone-50 dark:hover:bg-stone-800 transition-colors">User Panel</a>
+        </div>
+    </div>
+</div>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // Get the current page filename (e.g., "about.html")
+        const currentPath = window.location.pathname.split("/").pop();
+
+        // Select all navigation links
+        const navLinks = document.querySelectorAll(".nav-link");
+        const dashboardBtn = document.getElementById("dashboard-btn");
+
+        navLinks.forEach(link => {
+            const linkPath = link.getAttribute("href");
+
+            // Check if the link href matches the current path
+            if (linkPath === currentPath || (currentPath === "" && linkPath === "index.html")) {
+                // Apply Active Styles
+                link.classList.add("text-brand-accent", "font-bold");
+                
+                // If the active link is inside the Dashboard dropdown, highlight the parent button too
+                if (link.closest('.dropdown-menu')) {
+                    dashboardBtn.classList.add("text-brand-accent", "font-bold");
+                }
+            }
+        });
+    });
+</script>
+
+    <div class="flex items-center space-x-2 md:space-x-3 rtl:space-x-reverse">
+        <div class="flex items-center bg-stone-100 dark:bg-stone-800 rounded-full p-1">
+            <button onclick="toggleDarkMode()" class="p-2 rounded-full hover:bg-white dark:hover:bg-stone-700 text-stone-600 dark:text-stone-300 transition-all" title="Toggle Theme">
+                <svg id="theme-icon" class="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path></svg>
+            </button>
+            <button onclick="toggleDirection()" class="text-[10px] font-black px-2 py-1 rounded-full hover:bg-white dark:hover:bg-stone-700 transition-all" id="dir-label">LTR</button>
+        </div>
+
+        <div class="hidden sm:flex items-center gap-2 lg:gap-3">
+            <a href="login.html" class="text-xs lg:text-sm font-bold px-4 lg:px-5 py-2 rounded-full border-2 border-stone-200 dark:border-stone-700 hover:border-brand-accent hover:text-brand-accent transition-all">
+                Login
+            </a>
+            <a href="enrollnow.html" class="bg-brand-accent text-white px-4 lg:px-6 py-2 rounded-full text-xs lg:text-sm font-bold shadow-lg shadow-amber-600/20 hover:bg-amber-700 hover:-translate-y-0.5 transition-all whitespace-nowrap">
+                Enroll Now
+            </a>
+        </div>
+
+        <button onclick="toggleMobileMenu()" class="lg:hidden p-2 text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800 rounded-lg transition-colors">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+        </button>
+    </div>
+</div>
+
+        <div id="mobile-menu" class="hidden lg:hidden bg-white dark:bg-stone-900 border-t dark:border-stone-800 p-6 space-y-4">
+    <a href="index.html" class="mobile-link block text-lg transition-colors">Home</a>
+    <a href="home2.html" class="mobile-link block text-lg transition-colors">Home2</a>
+    <a href="about.html" class="mobile-link block text-lg transition-colors">Aboutsus</a>
+    <a href="course.html" class="mobile-link block text-lg transition-colors">Course</a>
+    <a href="pricing.html" class="mobile-link block text-lg transition-colors">Pricing</a>
+    <a href="contact.html" class="mobile-link block text-lg transition-colors">Contact</a>
+    
+    <div class="pt-2 border-t dark:border-stone-800">
+        <p id="mobile-dash-head" class="text-xs font-bold text-stone-400 mb-2 uppercase tracking-wider">Dashboard</p>
+        <a href="user.html" class="mobile-link block py-2 hover:translate-x-1 transition-transform">User Portal</a>
+    </div>
+
+    <div class="grid grid-cols-2 gap-4 pt-4">
+        <a href="login.html" class="mobile-link-btn text-center py-3 bg-stone-100 dark:bg-stone-800 rounded-xl font-bold transition-all">Login</a>
+        <a href="enrollnow.html" class="mobile-link-btn text-center py-3 bg-brand-accent text-white rounded-xl font-bold shadow-lg shadow-amber-600/20 transition-all">Enroll Now</a>
+    </div>
+</div>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // Get current filename (e.g., "about.html")
+        const currentPath = window.location.pathname.split("/").pop() || "index.html";
+
+        // 1. Handle Standard Links (Desktop & Mobile)
+        const allLinks = document.querySelectorAll(".nav-link, .mobile-link");
+        
+        allLinks.forEach(link => {
+            const href = link.getAttribute("href");
+            if (href === currentPath) {
+                // Apply Text Highlight
+                link.classList.add("text-brand-accent", "font-bold");
+                
+                // If it's a mobile link, add a small left border for extra flair
+                if (link.classList.contains('mobile-link')) {
+                    link.classList.add("border-l-4", "border-brand-accent", "pl-3");
+                }
+
+                // Check if link is inside a Dashboard (Desktop or Mobile)
+                if (link.href.includes('user.html') || link.href.includes('admin.html')) {
+                    const dashHead = document.getElementById('mobile-dash-head');
+                    const dashBtn = document.getElementById('dashboard-btn');
+                    if(dashHead) dashHead.classList.add("text-brand-accent");
+                    if(dashBtn) dashBtn.classList.add("text-brand-accent", "font-bold");
+                }
+            }
+        });
+
+        // 2. Handle Button CTA Links (Login/Enroll)
+        const btnLinks = document.querySelectorAll(".mobile-link-btn");
+        btnLinks.forEach(btn => {
+            if (btn.getAttribute("href") === currentPath) {
+                // If the current page is Login or Enroll, we give the button a "ring"
+                btn.classList.add("ring-2", "ring-brand-accent", "ring-offset-2", "dark:ring-offset-stone-900");
+            }
+        });
+    });
+</script>
+    </nav>
+
+
+<section class="relative min-h-[90vh] flex items-center justify-center py-16 md:py-24 overflow-hidden bg-[#FCFAF8] dark:bg-brand-dark transition-colors duration-500">
+    
+    <div class="absolute inset-0 z-0 opacity-40 dark:opacity-10">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/natural-paper.png')]"></div>
+        <div class="absolute top-[-10%] right-[-5%] w-96 h-96 bg-brand-accent/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-[-10%] left-[-5%] w-80 h-80 bg-stone-200/50 rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+            
+            <div class="w-full lg:w-1/2 text-center lg:text-left order-2 lg:order-1">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-accent/10 text-brand-accent text-[10px] font-black uppercase tracking-[0.3em] mb-6">
+                    Est. 2024 • Handmade in fiber
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-serif font-bold text-stone-900 dark:text-white mb-6 leading-[1.1]">
+                    Where Wool <br>
+                    <span class="italic text-brand-accent relative inline-block">
+                        Becomes Art
+                        <svg class="absolute -bottom-2 left-0 w-full h-3 text-brand-accent/20" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 5 Q 25 0 50 5 T 100 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                    </span>
+                </h1>
+                
+                <p class="text-stone-600 dark:text-stone-400 text-lg md:text-xl max-w-lg mx-auto lg:mx-0 font-light leading-relaxed mb-10">
+                    A cozy studio dedicated to handmade creativity, mindful crafting, and sharing the joy of needle felting.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                    <a href="gallery.html" class="w-full sm:w-auto px-10 py-5 bg-brand-accent text-white rounded-2xl font-black text-xs uppercase tracking-widest shadow-xl shadow-amber-600/20 hover:scale-105 transition-all">
+                        Explore Gallery
+                    </a>
+                    <a href="#about" class="w-full sm:w-auto px-10 py-5 border-2 border-stone-200 dark:border-stone-800 text-stone-900 dark:text-white rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-stone-50 dark:hover:bg-stone-800 transition-all">
+                        Our Story
+                    </a>
+                </div>
+            </div>
+
+            <div class="w-full lg:w-1/2 order-1 lg:order-2">
+                <div class="relative group">
+                    <div class="relative z-10 rounded-[4rem] overflow-hidden shadow-2xl aspect-[4/5] md:aspect-square lg:aspect-[4/5]">
+                        <img src="assets/abthero" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000" 
+                             alt="The Woolly Wonders Studio">
+                        <div class="absolute inset-0 shadow-[inner_0_0_100px_rgba(0,0,0,0.1)] pointer-events-none"></div>
+                    </div>
+                    
+                   
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<style>
+    @keyframes float {
+        0%, 100% { transform: translateY(0) rotate(-3deg); }
+        50% { transform: translateY(-15px) rotate(2deg); }
+    }
+    .animate-float {
+        animation: float 6s ease-in-out infinite;
+    }
+</style>
+<section class="py-16 md:py-24 lg:py-32 bg-white dark:bg-brand-dark transition-colors duration-500 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
+            
+            <div class="w-full lg:w-5/12 order-2 lg:order-1">
+                <div class="relative">
+                    <div class="rounded-[3.5rem] overflow-hidden shadow-2xl aspect-[4/5] relative z-10">
+                        <img src="assets/The Golden Fawn" 
+                             class="w-full h-full object-cover" alt="The Artist's Journey">
+                    </div>
+                    
+                    <div class="absolute -top-6 -right-6 w-full h-full border-2 border-dashed border-brand-accent/30 rounded-[3.5rem] -z-10"></div>
+                    
+                   
+                </div>
+            </div>
+
+            <div class="w-full lg:w-7/12 order-1 lg:order-2">
+                <div class="space-y-8">
+                    <div>
+                        <h2 class="text-[10px] font-black uppercase tracking-[0.4em] text-brand-accent mb-4">The Heart of the Studio</h2>
+                        <h3 class="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-stone-900 dark:text-white leading-tight">
+                            The Journey of a <br>
+                            <span class="italic text-brand-accent">Single Thread</span>
+                        </h3>
+                    </div>
+
+                    <div class="space-y-6 text-stone-600 dark:text-stone-400 text-lg font-light leading-relaxed">
+                        <p>
+                            My journey didn't start with a masterpiece; it started with a messy ball of wool and a curiosity to see if I could make something real. I discovered needle felting during a quiet afternoon, and the moment the needle first transformed fiber into form, I was hooked.
+                        </p>
+                        
+                        <p class="font-medium text-stone-900 dark:text-white italic">
+                            “What started as a simple hobby soon became a passion for turning soft wool into lifelike creations.”
+                        </p>
+
+                        <p>
+                            Moving from a beginner to an artist taught me the beauty of patience and the joy of slow, mindful crafting. Today, my studio is more than just a workspace—it's a place where I share the meditative magic of wool with a growing community of fellow makers.
+                        </p>
+                    </div>
+
+                    <div class="pt-6 flex items-center gap-4">
+                        <div class="w-12 h-[1px] bg-stone-200 dark:bg-stone-800"></div>
+                        <span class="font-serif italic text-2xl text-stone-900 dark:text-white">With Love, Woolly Wonders</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<style>
+    @keyframes float {
+        0%, 100% { transform: translateY(0) rotate(2deg); }
+        50% { transform: translateY(-10px) rotate(-1deg); }
+    }
+    .animate-float {
+        animation: float 5s ease-in-out infinite;
+    }
+</style>
+<section class="py-16 md:py-24 lg:py-32 bg-[#FCFAF8] dark:bg-brand-dark transition-colors duration-500 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center mb-16 md:mb-24">
+            <h2 class="text-[10px] font-black uppercase tracking-[0.4em] text-stone-400 dark:text-stone-500 mb-2">Purpose & Intent</h2>
+            <div class="w-12 h-[2px] bg-brand-accent mx-auto"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+            
+            <div class="group relative bg-white dark:bg-stone-900 p-10 md:p-16 rounded-[3.5rem] shadow-sm hover:shadow-2xl transition-all duration-500 border border-stone-100 dark:border-stone-800 text-center">
+                <div class="absolute inset-0 bg-brand-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700 rounded-[3.5rem]"></div>
+                
+                <div class="relative z-10">
+                    <span class="text-4xl block mb-6">🌿</span>
+                    <h3 class="text-xs font-black uppercase tracking-[0.3em] text-brand-accent mb-6">Our Vision</h3>
+                    <p class="text-3xl md:text-4xl font-serif font-bold text-stone-900 dark:text-white leading-tight">
+                        To inspire creativity and make <span class="italic">handmade art</span> accessible to everyone.
+                    </p>
+                </div>
+            </div>
+
+            <div class="group relative bg-white dark:bg-stone-900 p-10 md:p-16 rounded-[3.5rem] shadow-sm hover:shadow-2xl transition-all duration-500 border border-stone-100 dark:border-stone-800 text-center lg:mt-24">
+                <div class="absolute inset-0 bg-brand-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700 rounded-[3.5rem]"></div>
+
+                <div class="relative z-10">
+                    <span class="text-4xl block mb-6">🤝</span>
+                    <h3 class="text-xs font-black uppercase tracking-[0.3em] text-brand-accent mb-6">Our Mission</h3>
+                    <p class="text-3xl md:text-4xl font-serif font-bold text-stone-900 dark:text-white leading-tight">
+                        To teach, create, and share the <span class="italic">calming beauty</span> of fiber art.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="hidden lg:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 items-center justify-center pointer-events-none opacity-20">
+             <div class="text-[12rem] text-stone-200 dark:text-stone-800 font-serif">W</div>
+        </div>
+
+    </div>
+</section>
+<section class="py-16 md:py-24 lg:py-32 bg-white dark:bg-brand-dark transition-colors duration-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center mb-16 md:mb-20">
+            <h2 class="text-[10px] font-black uppercase tracking-[0.4em] text-brand-accent mb-4">The Studio Standard</h2>
+            <p class="text-3xl md:text-5xl font-serif font-bold text-stone-900 dark:text-white">Why Choose <span class="italic">Our Studio?</span></p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+            
+            <div class="group p-8 rounded-[2.5rem] bg-[#FCFAF8] dark:bg-stone-900 border border-stone-100 dark:border-stone-800 transition-all duration-500 hover:bg-white dark:hover:bg-stone-800 hover:shadow-xl hover:-translate-y-2">
+                <div class="w-14 h-14 bg-brand-accent/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand-accent transition-colors">
+                    <svg class="w-7 h-7 text-brand-accent group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-serif font-bold text-stone-900 dark:text-white mb-3">Artisan Detail</h3>
+                <p class="text-stone-500 dark:text-stone-400 text-sm leading-relaxed">
+                    Every piece is needle-felted by hand with obsessive attention to the smallest textures
+                </p>
+            </div>
+
+            <div class="group p-8 rounded-[2.5rem] bg-[#FCFAF8] dark:bg-stone-900 border border-stone-100 dark:border-stone-800 transition-all duration-500 hover:bg-white dark:hover:bg-stone-800 hover:shadow-xl hover:-translate-y-2">
+                <div class="w-14 h-14 bg-brand-accent/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand-accent transition-colors">
+                    <svg class="w-7 h-7 text-brand-accent group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-serif font-bold text-stone-900 dark:text-white mb-3">Gentle Teaching</h3>
+                <p class="text-stone-500 dark:text-stone-400 text-sm leading-relaxed">
+                    A supportive learning style designed for those who have never touched a needle before.
+                </p>
+            </div>
+
+            <div class="group p-8 rounded-[2.5rem] bg-[#FCFAF8] dark:bg-stone-900 border border-stone-100 dark:border-stone-800 transition-all duration-500 hover:bg-white dark:hover:bg-stone-800 hover:shadow-xl hover:-translate-y-2">
+                <div class="w-14 h-14 bg-brand-accent/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand-accent transition-colors">
+                    <svg class="w-7 h-7 text-brand-accent group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-serif font-bold text-stone-900 dark:text-white mb-3">Unique Editions</h3>
+                <p class="text-stone-500 dark:text-stone-400 text-sm leading-relaxed">
+                    We focus on small-batch collections and custom commissions.
+                </p>
+            </div>
+
+            <div class="group p-8 rounded-[2.5rem] bg-[#FCFAF8] dark:bg-stone-900 border border-stone-100 dark:border-stone-800 transition-all duration-500 hover:bg-white dark:hover:bg-stone-800 hover:shadow-xl hover:-translate-y-2">
+                <div class="w-14 h-14 bg-brand-accent/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand-accent transition-colors">
+                    <svg class="w-7 h-7 text-brand-accent group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-serif font-bold text-stone-900 dark:text-white mb-3">Slow Living</h3>
+                <p class="text-stone-500 dark:text-stone-400 text-sm leading-relaxed">
+                    Our process is as much about the calming, mindful experience as it is about the final.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+<section class="py-16 md:py-24 lg:py-32 bg-[#FDF8F3] dark:bg-[#110F0D] transition-colors duration-500 overflow-hidden relative">
+    
+    <div class="absolute top-10 right-10 w-64 h-64 border-4 border-brand-accent/10 rounded-full border-dashed animate-spin-slow hidden lg:block"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        
+        <div class="text-center max-w-2xl mx-auto mb-16 md:mb-24">
+            <h2 class="text-3xl md:text-5xl font-serif text-stone-900 dark:text-white mb-6">
+                Stories from our <span class="italic text-brand-accent">Students</span>
+            </h2>
+            <p class="text-stone-600 dark:text-stone-400">
+                There is nothing we love more than seeing your creations come to life. Here is what our community is making.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-3 gap-8 items-start">
+            
+    <div class="group bg-white dark:bg-stone-900 p-8 rounded-[3rem] shadow-sm hover:shadow-2xl transition-all duration-500 border border-stone-100 dark:border-stone-800 md:col-span-3 lg:col-span-1 lg:mt-12">
+        <div class="flex items-center gap-1 mb-6 text-brand-accent">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p class="text-xl font-serif italic text-stone-800 dark:text-stone-200 mb-8 leading-relaxed">
+            “I created my first felt animal in just one class! The atmosphere was so cozy and the instruction was incredibly patient.”
+        </p>
+        <div class="flex items-center gap-4">
+            <img src="assets/t1" 
+                 alt="Student's Fox" 
+                 class="w-16 h-16 rounded-2xl object-cover ring-4 ring-brand-soft/20 group-hover:scale-110 transition-transform">
+            <div>
+                <h4 class="font-bold text-stone-900 dark:text-white">Sarah Jenkins</h4>
+                <p class="text-xs text-stone-500 uppercase tracking-widest">Beginner Workshop</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="group bg-white dark:bg-stone-900 p-8 rounded-[3rem] shadow-sm hover:shadow-2xl transition-all duration-500 border border-stone-100 dark:border-stone-800 md:col-span-3 lg:col-span-1">
+        <div class="flex items-center gap-1 mb-6 text-brand-accent">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p class="text-xl font-serif italic text-stone-800 dark:text-stone-200 mb-8 leading-relaxed">
+            “The tutorials are so easy to follow! I live abroad, but the online modules make me feel like I'm right there in the studio.”
+        </p>
+        <div class="flex items-center gap-4">
+            <img src="assets/t2" 
+                 alt="Student's Work" 
+                 class="w-16 h-16 rounded-2xl object-cover ring-4 ring-brand-soft/20 group-hover:scale-110 transition-transform">
+            <div>
+                <h4 class="font-bold text-stone-900 dark:text-white">Mark Thompson</h4>
+                <p class="text-xs text-stone-500 uppercase tracking-widest">Online Student</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="group bg-white dark:bg-stone-900 p-8 md:p-12 rounded-[3rem] shadow-sm hover:shadow-2xl transition-all duration-500 border border-stone-100 dark:border-stone-800 md:col-span-6 lg:col-span-1 lg:mt-8 flex flex-col md:flex-row md:items-center md:gap-12 lg:flex-col lg:items-start lg:gap-0">
+        <div class="flex-1">
+            <div class="flex items-center gap-1 mb-6 text-brand-accent">
+                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+            </div>
+            <p class="text-xl md:text-2xl lg:text-xl font-serif italic text-stone-800 dark:text-stone-200 mb-8 leading-relaxed">
+                “Finally a hobby that helps me disconnect from screens. My home is now filled with tiny felted friends!”
+            </p>
+        </div>
+        
+        <div class="flex items-center gap-6 md:border-l md:dark:border-stone-800 md:pl-12 lg:border-l-0 lg:pl-0">
+            <img src="assets/t3" 
+                 alt="Student's Collection" 
+                 class="w-16 h-16 md:w-20 md:h-20 lg:w-16 lg:h-16 rounded-2xl object-cover ring-4 ring-brand-soft/20 group-hover:scale-110 transition-transform">
+            <div>
+                <h4 class="font-bold text-stone-900 dark:text-white md:text-lg lg:text-base">Elena Rossi</h4>
+                <p class="text-xs text-stone-500 uppercase tracking-widest">Hobbyist Maker</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+        <div class="mt-20 flex flex-wrap justify-center gap-12 md:gap-24 border-t border-stone-200 dark:border-stone-800 pt-12">
+            <div class="text-center">
+                <p class="text-3xl md:text-4xl font-serif text-brand-accent">500+</p>
+                <p class="text-[10px] font-black uppercase tracking-widest text-stone-500">Students Taught</p>
+            </div>
+            <div class="text-center">
+                <p class="text-3xl md:text-4xl font-serif text-brand-accent">1.2k</p>
+                <p class="text-[10px] font-black uppercase tracking-widest text-stone-500">Artworks Made</p>
+            </div>
+            <div class="text-center">
+                <p class="text-3xl md:text-4xl font-serif text-brand-accent">4.9/5</p>
+                <p class="text-[10px] font-black uppercase tracking-widest text-stone-500">Workshop Rating</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    @keyframes spin-slow {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+        animation: spin-slow 20s linear infinite;
+    }
+</style>
+<section class="py-16 md:py-24 lg:py-32 bg-[#FCFAF8] dark:bg-brand-dark transition-colors duration-500 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center mb-16 md:mb-24">
+            <h2 class="text-[10px] font-black uppercase tracking-[0.4em] text-brand-accent mb-4">Our Services</h2>
+            <p class="text-3xl md:text-5xl font-serif font-bold text-stone-900 dark:text-white">Ways to <span class="italic">Create & Connect</span></p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            
+            <div class="group relative flex flex-col bg-white dark:bg-stone-900 rounded-[3rem] p-8 md:p-10 shadow-sm hover:shadow-2xl transition-all duration-500 border border-stone-100 dark:border-stone-800">
+                <div class="text-4xl mb-6 group-hover:scale-110 transition-transform duration-500">🎓</div>
+                <h3 class="text-xl font-serif font-bold text-stone-900 dark:text-white mb-4">Tutorials & Courses</h3>
+                <p class="text-stone-500 dark:text-stone-400 text-sm leading-relaxed mb-8 flex-grow">
+                    Learn the art of needle felting from home with our detailed video guides and printable.
+                </p>
+                <a href="courses.html" class="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-brand-accent group/link">
+                    Explore Learning
+                    <svg class="w-4 h-4 transition-transform group-hover/link:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 7l5 5m0 0l-5 5m5-5H6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+            </div>
+
+            <div class="group relative flex flex-col bg-white dark:bg-stone-900 rounded-[3rem] p-8 md:p-10 shadow-sm hover:shadow-2xl transition-all duration-500 border border-stone-100 dark:border-stone-800">
+                <div class="text-4xl mb-6 group-hover:scale-110 transition-transform duration-500">🛍</div>
+                <h3 class="text-xl font-serif font-bold text-stone-900 dark:text-white mb-4">Handmade Products</h3>
+                <p class="text-stone-500 dark:text-stone-400 text-sm leading-relaxed mb-8 flex-grow">
+                    Browse our collection of one-of-a-kind felted animals, botanicals, and home decor.
+                </p>
+                <a href="comingsoon.html" class="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-brand-accent group/link">
+                    Shop Collection
+                    <svg class="w-4 h-4 transition-transform group-hover/link:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 7l5 5m0 0l-5 5m5-5H6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+            </div>
+
+            <div class="group relative flex flex-col bg-white dark:bg-stone-900 rounded-[3rem] p-8 md:p-10 shadow-sm hover:shadow-2xl transition-all duration-500 border border-stone-100 dark:border-stone-800">
+                <div class="text-4xl mb-6 group-hover:scale-110 transition-transform duration-500">🧶</div>
+                <h3 class="text-xl font-serif font-bold text-stone-900 dark:text-white mb-4">Live Workshops</h3>
+                <p class="text-stone-500 dark:text-stone-400 text-sm leading-relaxed mb-8 flex-grow">
+                    Join us for in-person and virtual workshops to craft together in a mindful.
+                </p>
+                <a href="enrollnow.html" class="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-brand-accent group/link">
+                    Book a Session
+                    <svg class="w-4 h-4 transition-transform group-hover/link:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 7l5 5m0 0l-5 5m5-5H6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+            </div>
+
+            <div class="group relative flex flex-col bg-white dark:bg-stone-900 rounded-[3rem] p-8 md:p-10 shadow-sm hover:shadow-2xl transition-all duration-500 border border-stone-100 dark:border-stone-800">
+                <div class="text-4xl mb-6 group-hover:scale-110 transition-transform duration-500">🎁</div>
+                <h3 class="text-xl font-serif font-bold text-stone-900 dark:text-white mb-4">Custom Orders</h3>
+                <p class="text-stone-500 dark:text-stone-400 text-sm leading-relaxed mb-8 flex-grow">
+                    Commission a personalized sculpture, from pet portraits to custom whimsical characters.
+                </p>
+                <a href="contact.html" class="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-brand-accent group/link">
+                    Start Commission
+                    <svg class="w-4 h-4 transition-transform group-hover/link:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 7l5 5m0 0l-5 5m5-5H6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+<section class="py-16 md:py-24 lg:py-32 bg-[#FCFAF8] dark:bg-brand-dark transition-colors duration-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col md:flex-row justify-between items-end gap-6 mb-16">
+            <div class="text-center md:text-left">
+                <h2 class="text-[10px] font-black uppercase tracking-[0.4em] text-stone-400 mb-4">Learner Showcase</h2>
+                <p class="text-3xl md:text-5xl font-serif font-bold text-stone-900 dark:text-white">Made by <span class="italic text-brand-accent">Our Students</span></p>
+            </div>
+            <div class="hidden md:block">
+                <a href="gallery.html" class="text-xs font-bold uppercase tracking-widest border-b-2 border-brand-accent pb-1 hover:text-brand-accent transition-colors">View Student Gallery →</a>
+            </div>
+        </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+            
+    <div class="group flex flex-col items-center">
+        <div class="relative w-full aspect-square rounded-[2.5rem] md:rounded-[3rem] overflow-hidden mb-6 md:mb-8 shadow-sm group-hover:shadow-2xl transition-all duration-500 bg-white dark:bg-stone-900">
+            <img src="assets/dashimg2" 
+                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Student Work">
+            <div class="absolute bottom-4 md:bottom-6 left-4 md:left-6 right-4 md:right-6 p-3 md:p-4 bg-white/90 dark:bg-stone-900/90 backdrop-blur-md rounded-2xl shadow-sm translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+                <p class="text-stone-800 dark:text-stone-200 text-[11px] md:text-sm font-medium italic leading-snug">“My first felt bunny! I never thought I could make something so cute.”</p>
+            </div>
+        </div>
+        <div class="text-center">
+            <h3 class="text-base md:text-lg font-serif font-bold text-stone-900 dark:text-white">— Sarah M.</h3>
+            <p class="text-[9px] md:text-[10px] uppercase font-bold tracking-widest text-brand-accent mt-1">Beginner Workshop</p>
+        </div>
+    </div>
+
+    <div class="group flex flex-col items-center">
+        <div class="relative w-full aspect-square rounded-[2.5rem] md:rounded-[3rem] overflow-hidden mb-6 md:mb-8 shadow-sm group-hover:shadow-2xl transition-all duration-500 bg-white dark:bg-stone-900">
+            <img src="assets/dashimg4" 
+                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Student Work">
+            <div class="absolute bottom-4 md:bottom-6 left-4 md:left-6 right-4 md:right-6 p-3 md:p-4 bg-white/90 dark:bg-stone-900/90 backdrop-blur-md rounded-2xl shadow-sm translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+                <p class="text-stone-800 dark:text-stone-200 text-[11px] md:text-sm font-medium italic leading-snug">“The step-by-step videos made the armature part so easy to follow.”</p>
+            </div>
+        </div>
+        <div class="text-center">
+            <h3 class="text-base md:text-lg font-serif font-bold text-stone-900 dark:text-white">— David L.</h3>
+            <p class="text-[9px] md:text-[10px] uppercase font-bold tracking-widest text-brand-accent mt-1">Intermediate Sculpture</p>
+        </div>
+    </div>
+
+    <div class="group flex flex-col items-center">
+        <div class="relative w-full aspect-square rounded-[2.5rem] md:rounded-[3rem] overflow-hidden mb-6 md:mb-8 shadow-sm group-hover:shadow-2xl transition-all duration-500 bg-white dark:bg-stone-900 border-2 md:border-4 border-transparent group-hover:border-brand-accent/20">
+            <img src="assets/dashimg7" 
+                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Student Work">
+            <div class="absolute bottom-4 md:bottom-6 left-4 md:left-6 right-4 md:right-6 p-3 md:p-4 bg-white/90 dark:bg-stone-900/90 backdrop-blur-md rounded-2xl shadow-sm translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+                <p class="text-stone-800 dark:text-stone-200 text-[11px] md:text-sm font-medium italic leading-snug">“Finally finished my wildflower collection. So therapeutic!”</p>
+            </div>
+        </div>
+        <div class="text-center">
+            <h3 class="text-base md:text-lg font-serif font-bold text-stone-900 dark:text-white">— Elena R.</h3>
+            <p class="text-[9px] md:text-[10px] uppercase font-bold tracking-widest text-brand-accent mt-1">Floral Masterclass</p>
+        </div>
+    </div>
+
+</div>
+
+        <div class="mt-20 text-center">
+            <a href="enrollnow.html" class="inline-block px-12 py-5 bg-stone-900 dark:bg-white text-white dark:text-stone-900 rounded-2xl font-black text-sm uppercase tracking-[0.2em] shadow-xl hover:bg-brand-accent hover:text-white dark:hover:bg-brand-accent transition-all active:scale-95">
+                Join Our Workshop
+            </a>
+        </div>
+    </div>
+</section>
+<section class="py-16 md:py-24 lg:py-32 bg-white dark:bg-brand-dark transition-colors duration-500 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center mb-16 md:mb-24">
+            <h2 class="text-[10px] font-black uppercase tracking-[0.4em] text-brand-accent mb-4">The Hands Behind the Craft</h2>
+            <p class="text-3xl md:text-5xl font-serif font-bold text-stone-900 dark:text-white">Meet Your <span class="italic text-brand-accent">Instructors</span></p>
+        </div>
+
+       <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+            
+    <div class="group">
+        <div class="relative mb-6 md:mb-8">
+            <div class="relative z-10 aspect-[4/5] rounded-[2.5rem] md:rounded-[3.5rem] overflow-hidden shadow-xl bg-stone-100 dark:bg-stone-900">
+                <img src="assets/team1" 
+                     class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" 
+                     alt="Srinivas K A">
+                
+                <div class="absolute inset-0 bg-gradient-to-t from-brand-accent/90 via-brand-accent/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6 md:p-8">
+                    <p class="text-white text-[10px] md:text-xs mb-4 opacity-0 group-hover:opacity-100 transition-opacity delay-100">8+ Years of Fiber Art Experience</p>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-white hover:text-brand-accent transition-all">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="absolute -top-3 -left-3 md:-top-4 md:-left-4 w-16 h-16 md:w-24 md:h-24 bg-brand-accent rounded-full p-1 md:p-2 shadow-xl z-20 flex items-center justify-center animate-spin-slow hidden sm:flex">
+                <svg viewBox="0 0 100 100" class="w-full h-full"><path id="c1" d="M 50,50 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="none"/><text class="text-[12px] font-bold fill-white tracking-widest"><textPath xlink:href="#c1">FOUNDER • MASTER • </textPath></text></svg>
+            </div>
+        </div>
+
+        <div class="text-center">
+            <h3 class="text-xl md:text-2xl font-serif font-bold text-stone-900 dark:text-white mb-1 group-hover:text-brand-accent transition-colors">Srinivas K A</h3>
+            <p class="text-[10px] font-black uppercase tracking-widest text-stone-400 mb-3 md:mb-4">Lead Instructor</p>
+            <p class="text-[13px] md:text-sm text-stone-500 dark:text-stone-400 leading-relaxed px-2 md:px-4">Specializing in hyper-realistic animal sculptures and mindful crafting techniques.</p>
+        </div>
+    </div>
+
+    <div class="group">
+        <div class="relative mb-6 md:mb-8">
+            <div class="relative z-10 aspect-[4/5] rounded-[2.5rem] md:rounded-[3.5rem] overflow-hidden shadow-xl bg-stone-100 dark:bg-stone-900">
+                <img src="assets/team5" 
+                     class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" 
+                     alt="Senior Artisan">
+                <div class="absolute inset-0 bg-gradient-to-t from-stone-900/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6 md:p-8">
+                    <div class="flex gap-3">
+                        <a href="#" class="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-brand-accent transition-all">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center">
+            <h3 class="text-xl md:text-2xl font-serif font-bold text-stone-900 dark:text-white mb-1 group-hover:text-brand-accent transition-colors">Maria J.</h3>
+            <p class="text-[10px] font-black uppercase tracking-widest text-stone-400 mb-3 md:mb-4">Senior Artisan</p>
+            <p class="text-[13px] md:text-sm text-stone-500 dark:text-stone-400 leading-relaxed px-2 md:px-4">Expert in botanical felting and texture manipulation for landscape art.</p>
+        </div>
+    </div>
+
+    <div class="group">
+        <div class="relative mb-6 md:mb-8">
+            <div class="relative z-10 aspect-[4/5] rounded-[2.5rem] md:rounded-[3.5rem] overflow-hidden shadow-xl bg-stone-100 dark:bg-stone-900">
+                <img src="assets/team3" 
+                     class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" 
+                     alt="Workshop Lead">
+                <div class="absolute inset-0 bg-gradient-to-t from-stone-900/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6 md:p-8">
+                    <div class="flex gap-3">
+                        <a href="#" class="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-brand-accent transition-all">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center">
+            <h3 class="text-xl md:text-2xl font-serif font-bold text-stone-900 dark:text-white mb-1 group-hover:text-brand-accent transition-colors">David L.</h3>
+            <p class="text-[10px] font-black uppercase tracking-widest text-stone-400 mb-3 md:mb-4">Workshop Facilitator</p>
+            <p class="text-[13px] md:text-sm text-stone-500 dark:text-stone-400 leading-relaxed px-2 md:px-4">Passionate about fostering community through beginner-friendly felted miniatures.</p>
+        </div>
+    </div>
+
+</div>
+    </div>
+</section>
+
+<style>
+    @keyframes spin-slow {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+        animation: spin-slow 15s linear infinite;
+    }
+</style>
+<section class="py-20 md:py-32 bg-white dark:bg-brand-dark transition-colors duration-500 overflow-hidden relative">
+    
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[25rem] opacity-[0.03] dark:opacity-[0.01] pointer-events-none select-none font-serif">
+        Art
+    </div>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="bg-[#FCFAF8] dark:bg-stone-900 rounded-[3rem] md:rounded-[4rem] p-10 md:p-20 text-center border border-stone-100 dark:border-stone-800 shadow-xl">
+            
+            <div class="max-w-2xl mx-auto mb-12">
+                <h2 class="text-4xl md:text-6xl font-serif font-bold text-stone-900 dark:text-white mb-6 leading-tight">
+                    Ready to Start Your <br>
+                    <span class="italic text-brand-accent">Creative Journey?</span>
+                </h2>
+                <p class="text-stone-500 dark:text-stone-400 text-lg font-light">
+                    Whether you’re here to learn a new skill or to find the perfect handmade gift, we’re honored to be part of your story.
+                </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row flex-wrap justify-center items-center gap-4 md:gap-6">
+                
+                <a href="enrollnow.html" class="w-full sm:w-auto px-10 py-5 bg-brand-accent text-white rounded-2xl font-black text-xs uppercase tracking-[0.2em] shadow-xl shadow-amber-600/20 hover:brightness-110 active:scale-95 transition-all">
+                    Enroll Now
+                </a>
+
+                <a href="course.html" class="w-full sm:w-auto px-10 py-5 bg-stone-900 dark:bg-white text-white dark:text-stone-900 rounded-2xl font-black text-xs uppercase tracking-[0.2em] shadow-lg hover:bg-stone-700 dark:hover:bg-stone-200 active:scale-95 transition-all">
+                    Explore Tutorials
+                </a>
+
+                <a href="comingsoon.html" class="w-full sm:w-auto px-10 py-5 border-2 border-stone-200 dark:border-stone-700 text-stone-600 dark:text-stone-400 rounded-2xl font-black text-xs uppercase tracking-[0.2em] hover:border-brand-accent hover:text-brand-accent transition-all">
+                    Shop Handmade Art
+                </a>
+
+            </div>
+
+            <div class="mt-16 pt-8 border-t border-stone-200/50 dark:border-stone-800 flex flex-col md:flex-row items-center justify-center gap-6">
+                
+                <p class="text-[10px] font-bold uppercase tracking-widest text-stone-400">Join 2,500+ students in the studio</p>
+            </div>
+        </div>
+    </div>
+</section>
+<footer class="bg-stone-900 text-stone-400 pt-16 pb-8 md:pt-20 md:pb-10 font-sans">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-12 mb-16 items-start">
+            
+            <div class="space-y-6 text-center md:text-left">
+                <a href="index.html" class="flex items-center justify-center md:justify-start gap-3 group">
+                    <div class="w-10 h-10 bg-brand-accent rounded-full flex items-center justify-center shadow-lg group-hover:rotate-12 transition-transform duration-300">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <span class="text-2xl font-bold font-serif text-white tracking-tight">
+                        Woolly<span class="text-brand-accent italic font-medium ml-1">Wonders</span>
+                    </span>
+                </a>
+                <p class="text-sm leading-relaxed max-w-xs mx-auto md:mx-0">
+                    Crafting tactile stories through the art of needle felting. Join our community of makers and fiber enthusiasts.
+                </p>
+                <div class="flex justify-center md:justify-start gap-3">
+                    <a href="#" class="w-10 h-10 rounded-xl bg-stone-800 flex items-center justify-center hover:bg-brand-accent hover:text-white transition-all duration-300">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-xl bg-stone-800 flex items-center justify-center hover:bg-brand-accent hover:text-white transition-all duration-300">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-xl bg-stone-800 flex items-center justify-center hover:bg-brand-accent hover:text-white transition-all duration-300">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="text-center md:text-left">
+                <h4 class="text-white font-bold mb-6 uppercase tracking-widest text-xs">Explore Studio</h4>
+                <ul class="space-y-3 text-sm">
+                    <li><a href="index.html" class="hover:text-brand-accent transition-colors">Home</a></li>
+                    <li><a href="home2.html" class="hover:text-brand-accent transition-colors">Home2</a></li>
+                    <li><a href="about.html" class="hover:text-brand-accent transition-colors">Aboutsus</a></li>
+                    <li><a href="course.html" class="hover:text-brand-accent transition-colors">Course</a></li>
+                    <li><a href="resources.html" class="hover:text-brand-accent transition-colors">Resources</a></li>
+                    <li><a href="pricing.html" class="hover:text-brand-accent transition-colors">Pricing</a></li>
+                </ul>
+            </div>
+
+            <div class="text-center md:text-left">
+                <h4 class="text-white font-bold mb-6 uppercase tracking-widest text-xs">More Links</h4>
+                <ul class="space-y-3 text-sm">
+                    <li><a href="contact.html" class="hover:text-brand-accent transition-colors">Contact</a></li>
+                    <li><a href="blog.html" class="hover:text-brand-accent transition-colors">Our Blog</a></li>
+                    <li><a href="gallery.html" class="hover:text-brand-accent transition-colors">Gallery</a></li>
+                    <li><a href="enrollnow.html" class="hover:text-brand-accent font-bold text-stone-200">Enroll Now</a></li>
+                    <li><a href="comingsoon.html" class="hover:text-brand-accent transition-colors">Coming Soon</a></li>
+                    <li><a href="404.html" class="hover:text-red-400 transition-colors">Error Page</a></li>
+                </ul>
+            </div>
+
+            <div class="bg-stone-800/50 p-6 sm:p-8 rounded-3xl border border-stone-800 mt-4 lg:mt-0">
+                <h4 class="text-white font-bold mb-4 uppercase tracking-widest text-xs text-center lg:text-left">Stay Creative</h4>
+                <p class="text-sm mb-6 text-center lg:text-left">Get fiber art tips and early access to new workshops.</p>
+                <form class="space-y-3">
+                    <input type="email" placeholder="Your email address" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-5 py-3 text-sm outline-none focus:ring-2 focus:ring-brand-accent transition-all placeholder:text-stone-600">
+                    <button class="w-full bg-brand-accent text-white py-3 rounded-xl font-bold hover:bg-amber-700 transition-all shadow-lg shadow-amber-600/10">
+                        Subscribe Now
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="border-t border-stone-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-6 text-[10px] md:text-xs uppercase tracking-widest text-center md:text-left">
+            <p>© 2026 Woolly Wonders Studio. Designed for Fiber Artists.</p>
+            <div class="flex flex-wrap justify-center gap-4 md:gap-6">
+                <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                <a href="#" class="hover:text-white transition-colors">Cookie Settings</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+    <script>
+        // --- Initialization ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            const savedDir = localStorage.getItem('dir') || 'ltr';
+
+            if (savedTheme === 'dark') document.documentElement.classList.add('dark');
+            document.documentElement.setAttribute('dir', savedDir);
+            document.getElementById('dir-label').innerText = savedDir.toUpperCase();
+        });
+
+        // --- Dark Mode Logic ---
+        function toggleDarkMode() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        }
+
+        // --- LTR/RTL Logic ---
+        function toggleDirection() {
+            const currentDir = document.documentElement.getAttribute('dir');
+            const newDir = currentDir === 'ltr' ? 'rtl' : 'ltr';
+            document.documentElement.setAttribute('dir', newDir);
+            document.getElementById('dir-label').innerText = newDir.toUpperCase();
+            localStorage.setItem('dir', newDir);
+        }
+
+        // --- Mobile Menu ---
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>

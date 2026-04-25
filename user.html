@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23f59e0b' stroke-width='2.5' viewBox='0 0 24 24'><path stroke-linecap='round' stroke-linejoin='round' d='M13 10V3L4 14h7v7l9-11h-7z'></path></svg>">
+    <title>Student Dashboard | Woolly Wonders Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-accent': '#f59e0b',
+                        'brand-dark': '#1c1917',
+                        'brand-cream': '#FCFAF8',
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .custom-scrollbar::-webkit-scrollbar { width: 5px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #f59e0b; border-radius: 10px; }
+        .glass { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(12px); }
+        .dark .glass { background: rgba(28, 25, 23, 0.7); }
+        body { scroll-behavior: smooth; }
+        #sidebar { transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fade-in 0.4s ease-out; }
+        @keyframes fade-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="bg-brand-cream dark:bg-stone-950 text-stone-900 dark:text-stone-100 font-sans min-h-screen transition-colors duration-300">
+
+    <header class="lg:hidden fixed top-0 left-0 right-0 z-50 glass border-b dark:border-stone-800 px-5 py-4 flex justify-between items-center">
+        <h1 class="font-serif font-bold text-xl italic text-brand-accent">Student Dashboard</h1>
+        <div class="flex items-center gap-3">
+            <button onclick="toggleSidebar()" class="p-2 bg-white dark:bg-stone-800 rounded-xl shadow-sm border dark:border-stone-700">
+                <svg id="menuIcon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <div class="flex">
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-[60] w-72 bg-white dark:bg-brand-dark border-r dark:border-stone-800 transform -translate-x-full lg:translate-x-0 flex flex-col">
+            <div class="p-8">
+                <a href="index.html">
+ <div class="flex items-center justify-between mb-10">
+                     <div class="w-9 h-9 md:w-10 md:h-10 bg-brand-accent rounded-full flex items-center justify-center shadow-lg group-hover:rotate-12 transition-transform duration-300">
+                <svg class="w-5 h-5 md:w-6 md:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>
+            </div>
+                    <h2 class="font-serif font-bold text-2xl italic text-brand-accent">Woolly Wonders</h2>
+                    <button onclick="toggleSidebar()" class="lg:hidden text-stone-400">✕</button>
+                </div>
+                </a>
+               
+                
+                <nav id="main-nav" class="space-y-1 overflow-y-auto custom-scrollbar flex-grow pr-2">
+                    <button onclick="switchTab('dashboard')" class="nav-link w-full flex items-center gap-3 p-3.5 rounded-2xl bg-brand-accent/10 text-brand-accent font-bold group">
+                        <span class="text-xl">🏠</span> Dashboard
+                    </button>
+                    <button onclick="switchTab('courses')" class="nav-link w-full flex items-center gap-3 p-3.5 rounded-2xl hover:bg-stone-50 dark:hover:bg-stone-800 transition-all">
+                        <span class="text-xl">🎓</span> My Courses
+                    </button>
+                    <button onclick="switchTab('library')" class="nav-link w-full flex items-center gap-3 p-3.5 rounded-2xl hover:bg-stone-50 dark:hover:bg-stone-800 transition-all">
+                        <span class="text-xl">📚</span> Course Library
+                    </button>
+                    <button onclick="switchTab('skills')" class="nav-link w-full flex items-center gap-3 p-3.5 rounded-2xl hover:bg-stone-50 dark:hover:bg-stone-800 transition-all">
+                        <span class="text-xl">🧵</span> Skill Tracker
+                    </button>
+                    <button onclick="switchTab('projects')" class="nav-link w-full flex items-center gap-3 p-3.5 rounded-2xl hover:bg-stone-50 dark:hover:bg-stone-800 transition-all">
+                        <span class="text-xl">🖼️</span> My Projects
+                    </button>
+                    <button onclick="switchTab('community')" class="nav-link w-full flex items-center gap-3 p-3.5 rounded-2xl hover:bg-stone-50 dark:hover:bg-stone-800 transition-all">
+                        <span class="text-xl">🧑‍🤝‍🧑</span> Community
+                    </button>
+                    <button onclick="switchTab('shop')" class="nav-link w-full flex items-center gap-3 p-3.5 rounded-2xl hover:bg-stone-50 dark:hover:bg-stone-800 transition-all">
+                        <span class="text-xl">🛍️</span> Supply Shop
+                    </button>
+                </nav>
+            </div>
+
+            <div class="mt-auto p-6 border-t dark:border-stone-800 space-y-4">
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="toggleTheme()" class="flex items-center justify-center gap-2 p-3 bg-stone-100 dark:bg-stone-900 rounded-xl text-sm font-bold">
+                        <span id="themeLabel">Dark</span>
+                    </button>
+                    <button onclick="toggleDirection()" class="flex items-center justify-center gap-2 p-3 bg-stone-100 dark:bg-stone-900 rounded-xl text-sm font-bold">
+                        <span id="dirLabel">LTR</span>
+                    </button>
+                </div>
+                <br>
+                <a href="login.html">
+                     <button class="w-full flex items-center justify-center gap-3 p-4 bg-red-50 dark:bg-red-950/30 text-red-600 rounded-2xl font-bold hover:bg-red-600 hover:text-white transition-all">
+                    🚪 Logout
+                </button>
+                </a>
+               
+            </div>
+        </aside>
+
+        <main class="flex-1 lg:ml-72 p-5 md:p-8 lg:p-12 pt-24 lg:pt-12">
+            <br>
+            <br>
+          <div id="dashboard" class="tab-content active">
+   <section class="relative rounded-[3rem] bg-stone-900 text-white p-8 md:p-12 mb-10 overflow-hidden shadow-2xl group">
+    <div class="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/natural-paper.png')] group-hover:scale-110 transition-transform duration-1000"></div>
+    
+    <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-8 pt-20 md:pt-32 lg:pt-0">
+        
+        <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-accent/20 text-brand-accent text-[9px] font-black uppercase tracking-widest mb-4 border border-brand-accent/30">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-accent animate-pulse"></span> Studio Member
+            </div>
+            <h2 class="text-3xl md:text-5xl font-serif font-bold mb-3">Welcome back, Srinivas 👋</h2>
+            <p class="text-stone-300 font-light max-w-md">Your creative energy is at an all-time high this week. Ready to finish that fox?</p>
+        </div>
+        
+        <div class="flex gap-4 w-full md:w-auto overflow-x-auto pb-4 md:pb-0">
+            <div class="bg-white/10 backdrop-blur-md p-5 rounded-[2rem] border border-white/10 text-center min-w-[120px] hover:bg-white/20 transition-all cursor-default">
+                <span class="block text-3xl font-bold mb-1">4</span>
+                <span class="text-[9px] uppercase tracking-[0.2em] opacity-60">Active Courses</span>
+            </div>
+            <div class="bg-brand-accent p-5 rounded-[2rem] text-center min-w-[120px] shadow-xl shadow-amber-600/20 hover:scale-105 transition-all cursor-default">
+                <span class="block text-3xl font-bold mb-1">82%</span>
+                <span class="text-[9px] uppercase tracking-[0.2em] text-white/80">Skill Level</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+    <div class="grid grid-cols-1 xl:grid-cols-3 gap-8">
+        
+        <div class="xl:col-span-2 space-y-10">
+            
+            <div class="bg-white dark:bg-stone-900 p-8 rounded-[3rem] border dark:border-stone-800 shadow-sm">
+                <div class="flex justify-between items-center mb-10">
+                    <h3 class="text-xl font-serif font-bold">Learning Activity</h3>
+                    <select class="bg-stone-50 dark:bg-stone-800 text-[10px] font-black uppercase px-4 py-2 rounded-xl outline-none">
+                        <option>This Week</option>
+                        <option>Last Week</option>
+                    </select>
+                </div>
+                
+                <div class="flex items-end justify-between h-48 gap-2 md:gap-4 px-2">
+                    <div class="flex-1 flex flex-col items-center gap-4 group">
+                        <div class="w-full bg-stone-100 dark:bg-stone-800 rounded-t-xl h-24 group-hover:bg-brand-accent transition-all duration-500 relative">
+                             <span class="absolute -top-8 left-1/2 -translate-x-1/2 text-[10px] font-bold opacity-0 group-hover:opacity-100 transition-opacity">1.2h</span>
+                        </div>
+                        <span class="text-[10px] font-black uppercase text-stone-400">Mon</span>
+                    </div>
+                    <div class="flex-1 flex flex-col items-center gap-4 group">
+                        <div class="w-full bg-stone-100 dark:bg-stone-800 rounded-t-xl h-32 group-hover:bg-brand-accent transition-all duration-500 relative">
+                             <span class="absolute -top-8 left-1/2 -translate-x-1/2 text-[10px] font-bold opacity-0 group-hover:opacity-100 transition-opacity">2.4h</span>
+                        </div>
+                        <span class="text-[10px] font-black uppercase text-stone-400">Tue</span>
+                    </div>
+                    <div class="flex-1 flex flex-col items-center gap-4 group">
+                        <div class="w-full bg-brand-accent rounded-t-xl h-44 transition-all duration-500 relative">
+                             <span class="absolute -top-8 left-1/2 -translate-x-1/2 text-[10px] font-bold">4.8h</span>
+                        </div>
+                        <span class="text-[10px] font-black uppercase text-brand-accent font-bold">Wed</span>
+                    </div>
+                    <div class="flex-1 flex flex-col items-center gap-4 group">
+                        <div class="w-full bg-stone-100 dark:bg-stone-800 rounded-t-xl h-16 group-hover:bg-brand-accent transition-all duration-500 relative">
+                             <span class="absolute -top-8 left-1/2 -translate-x-1/2 text-[10px] font-bold opacity-0 group-hover:opacity-100 transition-opacity">0.8h</span>
+                        </div>
+                        <span class="text-[10px] font-black uppercase text-stone-400">Thu</span>
+                    </div>
+                    <div class="flex-1 flex flex-col items-center gap-4 group">
+                        <div class="w-full bg-stone-100 dark:bg-stone-800 rounded-t-xl h-28 group-hover:bg-brand-accent transition-all duration-500 relative">
+                             <span class="absolute -top-8 left-1/2 -translate-x-1/2 text-[10px] font-bold opacity-0 group-hover:opacity-100 transition-opacity">1.8h</span>
+                        </div>
+                        <span class="text-[10px] font-black uppercase text-stone-400">Fri</span>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-xl font-serif font-bold mb-6">Continue Your Masterclass</h3>
+                <div class="bg-white dark:bg-stone-900 p-8 rounded-[3rem] border dark:border-stone-800 shadow-sm flex flex-col md:flex-row items-center gap-8 group">
+                    <div class="w-full md:w-1/3 aspect-video rounded-[2rem] overflow-hidden shadow-lg">
+                        <img src="assets/dashimg1" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="w-full md:w-2/3">
+                        <div class="flex justify-between items-start mb-4">
+                            <h4 class="text-xl font-bold">Intermediate Animal Sculpting</h4>
+                            <span class="text-brand-accent font-black text-xs">65%</span>
+                        </div>
+                        <div class="h-1.5 w-full bg-stone-100 dark:bg-stone-800 rounded-full mb-8 overflow-hidden">
+                            <div class="h-full bg-brand-accent" style="width: 65%"></div>
+                        </div>
+                        <button class="w-full md:w-auto px-10 py-4 bg-stone-900 dark:bg-white text-white dark:text-stone-900 rounded-2xl font-black text-[10px] uppercase tracking-[0.2em] hover:bg-brand-accent hover:text-white transition-all shadow-lg">Resume Lesson 14</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="space-y-8">
+            
+            <div class="bg-white dark:bg-stone-900 p-8 rounded-[3rem] border dark:border-stone-800 shadow-sm">
+                <h3 class="text-lg font-serif font-bold mb-6 flex items-center justify-between">
+                    Studio Updates 🔔
+                    <span class="w-2 h-2 bg-red-500 rounded-full"></span>
+                </h3>
+                <div class="space-y-6">
+                    <div class="flex gap-4 items-start group cursor-pointer">
+                        <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-stone-800 flex items-center justify-center group-hover:bg-brand-accent group-hover:text-white transition-colors">🧵</div>
+                        <div>
+                            <p class="text-sm font-bold leading-tight">New tutorial: "Realistic Shading with Merino"</p>
+                            <p class="text-[10px] text-stone-400 mt-1">2 hours ago</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 items-start group cursor-pointer">
+                        <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-stone-800 flex items-center justify-center group-hover:bg-brand-accent group-hover:text-white transition-colors">📦</div>
+                        <div>
+                            <p class="text-sm font-bold leading-tight">Your Seasonal Kit has been shipped!</p>
+                            <p class="text-[10px] text-stone-400 mt-1">Yesterday</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div class="bg-brand-accent p-6 rounded-[2.5rem] text-white text-center hover:-translate-y-1 transition-all cursor-pointer">
+                    <span class="text-2xl block mb-2">📸</span>
+                    <span class="text-[9px] font-black uppercase tracking-widest">Post Art</span>
+                </div>
+                <div class="bg-stone-900 dark:bg-stone-800 p-6 rounded-[2.5rem] text-white text-center hover:-translate-y-1 transition-all cursor-pointer border border-white/5">
+                    <span class="text-2xl block mb-2">🛒</span>
+                    <span class="text-[9px] font-black uppercase tracking-widest">Shop Wool</span>
+                </div>
+            </div>
+
+            <div class="p-8 bg-[#FCFAF8] dark:bg-stone-900/50 rounded-[3rem] border border-stone-100 dark:border-stone-800 text-center italic">
+                <p class="text-stone-500 dark:text-stone-400 text-sm">"The art of felting is the art of patience and a thousand tiny pokes."</p>
+                <p class="text-[10px] font-black uppercase tracking-widest mt-4 text-brand-accent">— Studio Wisdom</p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+           <div id="courses" class="tab-content">
+    
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
+        <div>
+            <h2 class="text-4xl md:text-5xl font-serif font-bold mb-3 text-stone-900 dark:text-white">My Enrolled <span class="italic text-brand-accent">Courses</span></h2>
+            <p class="text-stone-500 dark:text-stone-400">Manage your learning and access your certificates.</p>
+        </div>
+        <div class="flex bg-white dark:bg-stone-900 p-1.5 rounded-2xl border dark:border-stone-800 shadow-sm">
+            <button class="px-6 py-2.5 rounded-xl bg-brand-accent text-white text-[10px] font-black uppercase tracking-widest shadow-md">Active</button>
+            <button class="px-6 py-2.5 rounded-xl text-stone-400 text-[10px] font-black uppercase tracking-widest hover:text-brand-accent transition-all">Completed</button>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+        
+        <div class="group bg-white dark:bg-stone-900 p-5 rounded-[3rem] border dark:border-stone-800 shadow-sm hover:shadow-2xl transition-all duration-500 flex flex-col">
+            <div class="relative aspect-video rounded-[2rem] overflow-hidden mb-6">
+                <img src="assets/dashimg2" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                <div class="absolute bottom-4 right-4 px-4 py-2 bg-white/90 dark:bg-stone-900/90 backdrop-blur-md rounded-xl text-[9px] font-black uppercase tracking-widest text-brand-accent">
+                    12 / 18 Lessons
+                </div>
+            </div>
+            
+            <div class="px-3 flex-grow">
+                <div class="flex justify-between items-start mb-2">
+                    <h3 class="font-serif font-bold text-2xl text-stone-900 dark:text-white">Mastering Texture</h3>
+                    <span class="text-brand-accent font-black text-xs">65%</span>
+                </div>
+                <p class="text-stone-500 dark:text-stone-400 text-sm mb-6 leading-relaxed">Advanced techniques for creating realistic wool fur and layered textures.</p>
+                
+                <div class="h-1.5 w-full bg-stone-100 dark:bg-stone-800 rounded-full mb-8 overflow-hidden">
+                    <div class="h-full bg-brand-accent rounded-full transition-all duration-1000" style="width: 65%"></div>
+                </div>
+
+                <div class="flex gap-3 mt-auto">
+                    <button class="flex-grow py-4 bg-stone-900 dark:bg-white text-white dark:text-stone-900 rounded-2xl font-black text-[10px] uppercase tracking-widest hover:bg-brand-accent hover:text-white transition-all">Continue Class</button>
+                    <button class="p-4 bg-stone-50 dark:bg-stone-800 rounded-2xl hover:bg-stone-100 transition-colors">📄</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="group bg-white dark:bg-stone-900 p-5 rounded-[3rem] border dark:border-stone-800 shadow-sm hover:shadow-2xl transition-all duration-500 flex flex-col">
+            <div class="relative aspect-video rounded-[2rem] overflow-hidden mb-6">
+                <img src="assets/dashimg3" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                <div class="absolute bottom-4 right-4 px-4 py-2 bg-white/90 dark:bg-stone-900/90 backdrop-blur-md rounded-xl text-[9px] font-black uppercase tracking-widest text-brand-accent">
+                    2 / 10 Lessons
+                </div>
+            </div>
+            
+            <div class="px-3 flex-grow">
+                <div class="flex justify-between items-start mb-2">
+                    <h3 class="font-serif font-bold text-2xl text-stone-900 dark:text-white">Beginner Animals</h3>
+                    <span class="text-brand-accent font-black text-xs">20%</span>
+                </div>
+                <p class="text-stone-500 dark:text-stone-400 text-sm mb-6 leading-relaxed">Start your journey with simple shapes that transform into cute forest friends.</p>
+                
+                <div class="h-1.5 w-full bg-stone-100 dark:bg-stone-800 rounded-full mb-8 overflow-hidden">
+                    <div class="h-full bg-brand-accent rounded-full transition-all duration-1000" style="width: 20%"></div>
+                </div>
+
+                <div class="flex gap-3 mt-auto">
+                    <button class="flex-grow py-4 bg-stone-900 dark:bg-white text-white dark:text-stone-900 rounded-2xl font-black text-[10px] uppercase tracking-widest hover:bg-brand-accent hover:text-white transition-all">Start Lesson 3</button>
+                    <button class="p-4 bg-stone-50 dark:bg-stone-800 rounded-2xl hover:bg-stone-100 transition-colors">📄</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="mt-16 p-8 md:p-12 bg-stone-900 rounded-[4rem] text-white relative overflow-hidden group">
+        <div class="relative z-10 flex flex-col md:flex-row items-center gap-10">
+            <div class="w-24 h-24 bg-brand-accent rounded-full flex items-center justify-center text-4xl shadow-2xl">🎓</div>
+            <div class="flex-grow text-center md:text-left">
+                <h3 class="text-2xl font-serif font-bold mb-2">1 Course Successfully Completed</h3>
+                <p class="text-stone-400 text-sm">"Introduction to Needle Felting Safety & Basics"</p>
+            </div>
+            <button class="w-full md:w-auto px-8 py-4 bg-white text-stone-900 rounded-2xl font-black text-[10px] uppercase tracking-widest hover:bg-brand-accent hover:text-white transition-all">Download Certificate</button>
+        </div>
+    </div>
+</div>
+
+            <div id="library" class="tab-content">
+    
+    <div class="flex flex-col xl:flex-row justify-between items-start xl:items-end mb-12 gap-8">
+        <div class="max-w-2xl">
+            <h2 class="text-4xl md:text-5xl font-serif font-bold mb-3 text-stone-900 dark:text-white">Explore <span class="italic text-brand-accent">Library</span></h2>
+            <p class="text-stone-500 dark:text-stone-400">Discover over 40+ masterclasses and 100+ free mini-tutorials to elevate your craft.</p>
+        </div>
+        
+        <div class="flex flex-wrap gap-2 overflow-x-auto pb-2 custom-scrollbar">
+            <button class="px-5 py-2 rounded-full bg-brand-accent text-white text-[9px] font-black uppercase tracking-widest shadow-lg shadow-amber-600/20">All Levels</button>
+            <button class="px-5 py-2 rounded-full bg-white dark:bg-stone-900 border dark:border-stone-800 text-[9px] font-black uppercase tracking-widest text-stone-400 hover:text-brand-accent transition-all">Beginner</button>
+            <button class="px-5 py-2 rounded-full bg-white dark:bg-stone-900 border dark:border-stone-800 text-[9px] font-black uppercase tracking-widest text-stone-400 hover:text-brand-accent transition-all">Intermediate</button>
+            <button class="px-5 py-2 rounded-full bg-white dark:bg-stone-900 border dark:border-stone-800 text-[9px] font-black uppercase tracking-widest text-stone-400 hover:text-brand-accent transition-all">Master</button>
+        </div>
+    </div>
+
+   <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+    
+    <div class="group relative p-8 md:p-10 bg-stone-900 text-white rounded-[3.5rem] overflow-hidden shadow-xl hover:-translate-y-2 transition-all duration-500">
+        <div class="absolute inset-0 opacity-20 group-hover:opacity-30 transition-opacity">
+            <img src="assets/dashimg4" class="w-full h-full object-cover grayscale">
+        </div>
+        <div class="relative z-10 text-center">
+            <span class="text-4xl md:text-5xl block mb-6 drop-shadow-lg">🦊</span>
+            <h4 class="text-xl md:text-2xl font-serif font-bold mb-2">Animal Series</h4>
+            <p class="text-stone-400 text-xs mb-8">Master fur, anatomy, and life-like poses.</p>
+            <button class="w-full py-4 bg-white/10 backdrop-blur-md rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-brand-accent transition-colors">Browse 12 Courses</button>
+        </div>
+    </div>
+
+    <div class="group relative p-8 md:p-10 bg-brand-accent text-white rounded-[3.5rem] overflow-hidden shadow-xl hover:-translate-y-2 transition-all duration-500">
+        <div class="absolute inset-0 opacity-10 group-hover:opacity-20 transition-opacity">
+            <img src="assets/dashimg5" class="w-full h-full object-cover">
+        </div>
+        <div class="relative z-10 text-center">
+            <span class="text-4xl md:text-5xl block mb-6">🍰</span>
+            <h4 class="text-xl md:text-2xl font-serif font-bold mb-2">Miniature Food</h4>
+            <p class="text-white/70 text-xs mb-8">Create tiny, realistic treats and fruits.</p>
+            <button class="w-full py-4 bg-white/20 backdrop-blur-md rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-stone-900 transition-colors">Browse 8 Courses</button>
+        </div>
+    </div>
+
+    <div class="group relative p-8 md:p-10 bg-white dark:bg-stone-900 text-stone-900 dark:text-white rounded-[3.5rem] border dark:border-stone-800 shadow-sm hover:shadow-2xl transition-all duration-500">
+        <div class="text-center">
+            <span class="text-4xl md:text-5xl block mb-6">🌿</span>
+            <h4 class="text-xl md:text-2xl font-serif font-bold mb-2">Home & Botanical</h4>
+            <p class="text-stone-500 dark:text-stone-400 text-xs mb-8">Wreaths, succulents, and home accents.</p>
+            <button class="w-full py-4 bg-stone-50 dark:bg-stone-800 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-brand-accent hover:text-white transition-all">Browse 15 Courses</button>
+        </div>
+    </div>
+
+</div>
+
+    <div class="mt-12 bg-stone-50 dark:bg-stone-900/50 rounded-[4rem] p-8 md:p-12 border dark:border-stone-800 relative overflow-hidden flex flex-col lg:flex-row items-center gap-12 group">
+        <div class="lg:w-1/2 relative z-10">
+            <span class="inline-block px-4 py-1 bg-brand-accent text-white text-[9px] font-black uppercase tracking-widest rounded-lg mb-6">New Release</span>
+            <h3 class="text-3xl md:text-5xl font-serif font-bold mb-6 text-stone-900 dark:text-white leading-tight">Mastering Realistic <br> <span class="italic text-brand-accent">Pet Portraits</span></h3>
+            <p class="text-stone-500 dark:text-stone-400 text-sm mb-10 max-w-md">Our most detailed workshop yet. Learn the signature 2D-to-3D transition technique used by pro artisans.</p>
+            <button onclick="switchTab('courses')" class="px-10 py-5 bg-stone-900 dark:bg-white text-white dark:text-stone-900 rounded-2xl font-black text-[10px] uppercase tracking-[0.2em] shadow-xl hover:bg-brand-accent hover:text-white transition-all">Enroll for $59</button>
+        </div>
+        <div class="lg:w-1/2 aspect-video lg:aspect-auto lg:h-[400px] w-full bg-stone-200 dark:bg-stone-800 rounded-[3rem] overflow-hidden shadow-2xl">
+            <img src="assets/dashimg6" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000">
+        </div>
+    </div>
+
+</div>
+
+          <div id="skills" class="tab-content">
+    <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-12 gap-8">
+        <div>
+            <h2 class="text-4xl md:text-5xl font-serif font-bold mb-3">Skill <span class="italic text-brand-accent">Journey</span></h2>
+            <p class="text-stone-500 dark:text-stone-400">Track your evolution from a curious beginner to a Master Artist.</p>
+        </div>
+        <div class="bg-white dark:bg-stone-900 px-8 py-4 rounded-[2rem] border dark:border-stone-800 shadow-sm flex items-center gap-6">
+            <div class="text-center">
+                <span class="block text-2xl font-bold text-brand-accent">12</span>
+                <span class="text-[9px] font-black uppercase tracking-widest opacity-50">Skills Earned</span>
+            </div>
+            <div class="w-[1px] h-10 bg-stone-100 dark:bg-stone-800"></div>
+            <div class="text-center">
+                <span class="block text-2xl font-bold text-stone-900 dark:text-white">Level 2</span>
+                <span class="text-[9px] font-black uppercase tracking-widest opacity-50">Creator Status</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 xl:grid-cols-3 gap-10">
+        <div class="xl:col-span-2 space-y-8">
+            <div class="relative">
+                <div class="absolute left-8 top-0 bottom-0 w-1 bg-stone-100 dark:bg-stone-800 rounded-full"></div>
+
+                <div class="relative pl-20 mb-12">
+                    <div class="absolute left-4 top-0 w-8 h-8 bg-green-500 rounded-full border-4 border-white dark:border-stone-950 z-10 flex items-center justify-center text-[10px] text-white">✓</div>
+                    <div class="bg-white dark:bg-stone-900 p-8 rounded-[3rem] border dark:border-stone-800 shadow-sm">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-serif font-bold text-stone-900 dark:text-white">Foundation Skills</h3>
+                            <span class="px-3 py-1 bg-green-100 text-green-600 rounded-lg text-[9px] font-black uppercase tracking-widest">Mastered</span>
+                        </div>
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                            <div class="p-3 bg-stone-50 dark:bg-stone-800 rounded-2xl text-center">
+                                <span class="block text-sm font-bold">Needle Safety</span>
+                            </div>
+                            <div class="p-3 bg-stone-50 dark:bg-stone-800 rounded-2xl text-center">
+                                <span class="block text-sm font-bold">Basic Shapes</span>
+                            </div>
+                            <div class="p-3 bg-stone-50 dark:bg-stone-800 rounded-2xl text-center">
+                                <span class="block text-sm font-bold">Wool Selection</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative pl-20 mb-12">
+                    <div class="absolute left-4 top-0 w-8 h-8 bg-brand-accent rounded-full border-4 border-white dark:border-stone-950 z-10 animate-pulse"></div>
+                    <div class="bg-white dark:bg-stone-900 p-8 rounded-[3rem] border-2 border-brand-accent shadow-xl shadow-amber-600/5">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-serif font-bold text-stone-900 dark:text-white">Creator Skills</h3>
+                            <span class="px-3 py-1 bg-brand-accent/10 text-brand-accent rounded-lg text-[9px] font-black uppercase tracking-widest">In Progress</span>
+                        </div>
+                        <p class="text-xs text-stone-400 mb-6">Master these to unlock the 'Master Artist' tier.</p>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-4 bg-stone-50 dark:bg-stone-800 rounded-2xl">
+                                <span class="text-sm font-bold">Realistic Animal Fur</span>
+                                <span class="text-brand-accent text-xs font-black">75%</span>
+                            </div>
+                            <div class="flex items-center justify-between p-4 bg-stone-50 dark:bg-stone-800 rounded-2xl opacity-50">
+                                <span class="text-sm font-bold">Wire Armature Posing</span>
+                                <span class="text-xs font-black">Locked</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="space-y-8">
+            <div class="bg-stone-900 rounded-[3rem] p-8 text-white">
+                <h4 class="font-serif font-bold text-xl mb-6">Earned Badges</h4>
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="aspect-square bg-white/10 rounded-2xl flex items-center justify-center text-2xl group relative cursor-help">
+                        🥇<div class="absolute -top-10 scale-0 group-hover:scale-100 bg-white text-stone-900 text-[9px] font-black p-2 rounded-lg transition-all">First Poke</div>
+                    </div>
+                    <div class="aspect-square bg-white/10 rounded-2xl flex items-center justify-center text-2xl group relative cursor-help">
+                        🦊<div class="absolute -top-10 scale-0 group-hover:scale-100 bg-white text-stone-900 text-[9px] font-black p-2 rounded-lg transition-all">Animal Lover</div>
+                    </div>
+                    <div class="aspect-square bg-white/10 rounded-2xl flex items-center justify-center text-2xl group relative cursor-help opacity-20">
+                        🏆<div class="absolute -top-10 scale-0 group-hover:scale-100 bg-white text-stone-900 text-[9px] font-black p-2 rounded-lg transition-all">Masterpiece</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white dark:bg-stone-900 p-8 rounded-[3rem] border dark:border-stone-800 shadow-sm text-center">
+                <div class="w-16 h-16 bg-brand-accent/10 rounded-full flex items-center justify-center text-2xl mx-auto mb-4">🚀</div>
+                <h4 class="font-bold mb-2">Next Milestone</h4>
+                <p class="text-xs text-stone-500 mb-6 italic">"Master the art of 3D blending to unlock the Colorist Badge."</p>
+                <button onclick="switchTab('courses')" class="w-full py-4 bg-stone-900 dark:bg-white text-white dark:text-stone-900 rounded-2xl font-black text-[10px] uppercase tracking-widest transition-all hover:bg-brand-accent hover:text-white">Unlock Skill</button>
+            </div>
+        </div>
+    </div>
+</div>
+           
+           <div id="projects" class="tab-content">
+    
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
+        <div>
+            <h2 class="text-4xl md:text-5xl font-serif font-bold mb-3">Project <span class="italic text-brand-accent">Gallery</span></h2>
+            <p class="text-stone-500 dark:text-stone-400">Document your journey from loose wool to finished masterpiece.</p>
+        </div>
+        <button class="w-full md:w-auto px-6 py-3 bg-brand-accent text-white rounded-2xl font-black text-[10px] uppercase tracking-widest shadow-lg shadow-amber-600/20 hover:scale-105 transition-all">
+            + New Project
+        </button>
+    </div>
+
+    <div class="flex gap-6 border-b dark:border-stone-800 mb-10 overflow-x-auto pb-1 custom-scrollbar">
+        <button class="pb-4 border-b-2 border-brand-accent text-brand-accent font-bold text-sm whitespace-nowrap">All Works</button>
+        <button class="pb-4 border-b-2 border-transparent text-stone-400 hover:text-stone-600 font-bold text-sm whitespace-nowrap transition-all">In Progress</button>
+        <button class="pb-4 border-b-2 border-transparent text-stone-400 hover:text-stone-600 font-bold text-sm whitespace-nowrap transition-all">Completed</button>
+        <button class="pb-4 border-b-2 border-transparent text-stone-400 hover:text-stone-600 font-bold text-sm whitespace-nowrap transition-all">Showcased</button>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
+        
+        <div class="group border-2 border-dashed border-stone-200 dark:border-stone-800 rounded-[3rem] flex flex-col items-center justify-center p-8 text-center hover:border-brand-accent hover:bg-brand-accent/5 transition-all cursor-pointer min-h-[450px]">
+            <div class="w-16 h-16 bg-stone-100 dark:bg-stone-800 rounded-full flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">📸</div>
+            <h4 class="font-bold text-stone-900 dark:text-white">Upload Creation</h4>
+            <p class="text-xs text-stone-400 mt-2">Share your latest poke with the studio</p>
+        </div>
+
+        <div class="group bg-white dark:bg-stone-900 rounded-[3rem] overflow-hidden border dark:border-stone-800 shadow-sm hover:shadow-2xl transition-all duration-500 flex flex-col">
+            <div class="relative h-[300px] w-full overflow-hidden">
+                <img src="assets/The Autumn Fox" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                <div class="absolute top-6 right-6 px-4 py-1.5 bg-green-500 text-white rounded-xl text-[8px] font-black uppercase tracking-widest shadow-lg">Completed</div>
+            </div>
+            <div class="p-8 flex-grow flex flex-col">
+                <div class="flex justify-between items-start mb-4">
+                    <div>
+                        <h3 class="font-serif font-bold text-xl">The Autumn Fox</h3>
+                        <p class="text-xs text-stone-400 mt-1">Finished on April 12, 2026</p>
+                    </div>
+                    <button class="text-stone-300 hover:text-brand-accent transition-colors">⚙️</button>
+                </div>
+                <p class="text-sm text-stone-500 dark:text-stone-400 line-clamp-2 mb-6">Used Corriedale wool with a 38-star needle. Added custom glass eyes for realism.</p>
+                <div class="flex gap-2 mt-auto">
+                    <button class="flex-1 py-3 bg-stone-50 dark:bg-stone-800 rounded-xl text-[9px] font-black uppercase tracking-widest hover:bg-brand-accent hover:text-white transition-all">Edit Details</button>
+                    <button class="px-4 py-3 bg-stone-50 dark:bg-stone-800 rounded-xl hover:bg-stone-200 dark:hover:bg-stone-700 transition-all">✨ Showcase</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="group bg-white dark:bg-stone-900 rounded-[3rem] overflow-hidden border dark:border-stone-800 shadow-sm hover:shadow-2xl transition-all duration-500 flex flex-col">
+            <div class="grid grid-cols-2 h-[300px] gap-1 p-2">
+                <div class="bg-stone-100 rounded-l-[2rem] overflow-hidden relative">
+                    <img src="assets/Mountain Bluebird" class="w-full h-full object-cover grayscale opacity-50">
+                    <span class="absolute bottom-4 left-4 text-[8px] font-black text-white bg-black/40 px-2 py-1 rounded">BEFORE</span>
+                </div>
+                <div class="bg-stone-100 rounded-r-[2rem] overflow-hidden relative">
+                    <img src="assets/Mountain Bluebird1" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <span class="absolute bottom-4 left-4 text-[8px] font-black text-white bg-brand-accent px-2 py-1 rounded">AFTER</span>
+                </div>
+            </div>
+            <div class="p-8 flex-grow flex flex-col">
+                <h3 class="font-serif font-bold text-xl mb-1">Mountain Bluebird</h3>
+                <p class="text-xs text-brand-accent font-black uppercase tracking-widest mb-4">In Progress • 80%</p>
+                <div class="w-full h-1.5 bg-stone-100 dark:bg-stone-800 rounded-full mb-6 overflow-hidden">
+                    <div class="h-full bg-brand-accent rounded-full transition-all duration-1000" style="width: 80%"></div>
+                </div>
+                <button class="w-full py-4 mt-auto bg-stone-900 dark:bg-white text-white dark:text-stone-900 rounded-2xl font-black text-[10px] uppercase tracking-widest transition-all hover:bg-brand-accent hover:text-white">Continue Project</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+            <div id="community" class="tab-content">
+    <div class="flex flex-col xl:flex-row gap-10">
+        
+        <div class="flex-1 space-y-10">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-serif font-bold mb-3">Community <span class="italic text-brand-accent">Inspiration</span></h2>
+                    <p class="text-stone-500 dark:text-stone-400">See what your fellow students are creating in the studio.</p>
+                </div>
+                <button class="px-6 py-3 bg-brand-accent text-white rounded-2xl font-black text-[10px] uppercase tracking-widest shadow-lg shadow-amber-600/20 hover:scale-105 transition-all">+ Share My Work</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white dark:bg-stone-900 rounded-[2.5rem] overflow-hidden border dark:border-stone-800 shadow-sm group">
+                    <div class="p-6 flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-brand-accent/20 flex items-center justify-center font-bold text-brand-accent">EJ</div>
+                        <div>
+                            <p class="text-sm font-bold">Emma Johnson</p>
+                            <p class="text-[9px] uppercase text-stone-400 tracking-widest">2 hours ago • Beginner</p>
+                        </div>
+                    </div>
+                    <div class="aspect-square bg-stone-100 overflow-hidden">
+                        <img src="assets/My first Needle Felted Fox!" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                    </div>
+                    <div class="p-8">
+                        <h4 class="font-serif font-bold text-xl mb-2">My first Needle Felted Fox! 🦊</h4>
+                        <p class="text-stone-500 dark:text-stone-400 text-sm mb-6">Finally finished the Masterclass. The shading part was tricky but worth it!</p>
+                        <div class="flex items-center gap-6 border-t dark:border-stone-800 pt-6">
+                            <button class="flex items-center gap-2 text-xs font-bold hover:text-brand-accent transition-colors"><span>❤️</span> 124</button>
+                            <button class="flex items-center gap-2 text-xs font-bold hover:text-brand-accent transition-colors"><span>💬</span> 18</button>
+                            <button class="ml-auto text-stone-300 hover:text-brand-accent">🔖</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-stone-900 rounded-[2.5rem] overflow-hidden border dark:border-stone-800 shadow-sm group">
+                    <div class="p-6 flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-stone-100 dark:bg-stone-800 flex items-center justify-center font-bold">MK</div>
+                        <div>
+                            <p class="text-sm font-bold">Mark K.</p>
+                            <p class="text-[9px] uppercase text-stone-400 tracking-widest">5 hours ago • Creator</p>
+                        </div>
+                    </div>
+                    <div class="aspect-square bg-stone-100 overflow-hidden">
+                        <img src="assets/Experiments with Merino Wool" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="p-8">
+                        <h4 class="font-serif font-bold text-xl mb-2">Experiments with Merino Wool 🐑</h4>
+                        <p class="text-stone-500 dark:text-stone-400 text-sm mb-6">Trying out the 2D wool painting technique. It's so meditative!</p>
+                        <div class="flex items-center gap-6 border-t dark:border-stone-800 pt-6">
+                            <button class="flex items-center gap-2 text-xs font-bold hover:text-brand-accent transition-colors"><span>❤️</span> 89</button>
+                            <button class="flex items-center gap-2 text-xs font-bold hover:text-brand-accent transition-colors"><span>💬</span> 5</button>
+                            <button class="ml-auto text-stone-300 hover:text-brand-accent">🔖</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="w-full xl:w-80 space-y-8">
+            <div class="bg-white dark:bg-stone-900 p-8 rounded-[2.5rem] border dark:border-stone-800">
+                <h4 class="font-serif font-bold text-lg mb-6">Hot Topics 🔥</h4>
+                <div class="space-y-6">
+                    <a href="#" class="block group">
+                        <p class="text-xs font-black text-brand-accent uppercase tracking-widest mb-1">Technique</p>
+                        <p class="text-sm font-bold group-hover:text-brand-accent transition-colors leading-snug">Best way to clean a foam mat?</p>
+                        <p class="text-[10px] text-stone-400 mt-1">42 replies</p>
+                    </a>
+                    <a href="#" class="block group">
+                        <p class="text-xs font-black text-brand-accent uppercase tracking-widest mb-1">Supplies</p>
+                        <p class="text-sm font-bold group-hover:text-brand-accent transition-colors leading-snug">Where to find rare wool colors?</p>
+                        <p class="text-[10px] text-stone-400 mt-1">15 replies</p>
+                    </a>
+                </div>
+            </div>
+
+            <div class="bg-[#FCFAF8] dark:bg-stone-900/50 p-8 rounded-[2.5rem] border border-stone-100 dark:border-stone-800">
+                <h4 class="font-serif font-bold text-lg mb-6">Top Makers 🏅</h4>
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center text-xs">🦊</div>
+                        <span class="text-sm font-bold">Srinivas K A</span>
+                        <span class="ml-auto text-[10px] font-black text-brand-accent">52 Posts</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-stone-100 flex items-center justify-center text-xs">🧵</div>
+                        <span class="text-sm font-bold">Sarah May</span>
+                        <span class="ml-auto text-[10px] font-black text-stone-400">31 Posts</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+            <div id="shop" class="tab-content">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
+        <div>
+            <h2 class="text-4xl md:text-5xl font-serif font-bold mb-3">Supply <span class="italic text-brand-accent">Shop</span></h2>
+            <p class="text-stone-500 dark:text-stone-400">Premium materials hand-picked by our studio artisans.</p>
+        </div>
+        <div class="flex flex-wrap gap-2 overflow-x-auto pb-2 custom-scrollbar">
+            <button class="px-5 py-2 rounded-full bg-brand-accent text-white text-[10px] font-black uppercase tracking-widest shadow-lg shadow-amber-600/20">All Supplies</button>
+            <button class="px-5 py-2 rounded-full bg-white dark:bg-stone-900 border dark:border-stone-800 text-[10px] font-black uppercase tracking-widest text-stone-400 hover:text-brand-accent transition-all">Starter Kits</button>
+            <button class="px-5 py-2 rounded-full bg-white dark:bg-stone-900 border dark:border-stone-800 text-[10px] font-black uppercase tracking-widest text-stone-400 hover:text-brand-accent transition-all">Wool Bundles</button>
+            <button class="px-5 py-2 rounded-full bg-white dark:bg-stone-900 border dark:border-stone-800 text-[10px] font-black uppercase tracking-widest text-stone-400 hover:text-brand-accent transition-all">Studio Tools</button>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
+        
+        <div class="group bg-white dark:bg-stone-900 rounded-[3rem] p-4 border dark:border-stone-800 shadow-sm hover:shadow-2xl transition-all duration-500">
+            <div class="relative aspect-square rounded-[2.5rem] overflow-hidden mb-6 bg-stone-100 dark:bg-stone-800">
+                <img src="assets/Beginner Master Kit" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                <div class="absolute top-4 right-4 px-4 py-1.5 bg-brand-accent text-white rounded-xl text-[9px] font-black uppercase tracking-widest">Studio's Choice</div>
+            </div>
+            <div class="px-4 pb-4">
+                <div class="flex justify-between items-start mb-2">
+                    <h3 class="font-serif font-bold text-xl text-stone-900 dark:text-white">Beginner Master Kit</h3>
+                    <span class="text-brand-accent font-black">$45.00</span>
+                </div>
+                <p class="text-xs text-stone-500 dark:text-stone-400 mb-8 leading-relaxed">Includes 12 wool colors, 3 needle gauges, and a high-density foam mat.</p>
+                <div class="flex gap-3">
+                    <button class="flex-grow py-4 bg-stone-900 dark:bg-white text-white dark:text-stone-900 rounded-2xl font-black text-[10px] uppercase tracking-widest hover:bg-brand-accent hover:text-white transition-all active:scale-95">Add to Cart</button>
+                    <button class="p-4 bg-stone-50 dark:bg-stone-800 rounded-2xl text-xl hover:bg-red-50 transition-colors">🤍</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="group bg-white dark:bg-stone-900 rounded-[3rem] p-4 border dark:border-stone-800 shadow-sm hover:shadow-2xl transition-all duration-500">
+            <div class="relative aspect-square rounded-[2.5rem] overflow-hidden mb-6 bg-stone-100 dark:bg-stone-800">
+                <img src="assets/Earth Tones Roving" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+            </div>
+            <div class="px-4 pb-4">
+                <div class="flex justify-between items-start mb-2">
+                    <h3 class="font-serif font-bold text-xl text-stone-900 dark:text-white">Earth Tones Roving</h3>
+                    <span class="text-brand-accent font-black">$18.00</span>
+                </div>
+                <p class="text-xs text-stone-500 dark:text-stone-400 mb-8 leading-relaxed">6 premium Corriedale wool batts. Perfect for realistic animal sculptures.</p>
+                <div class="flex gap-3">
+                    <button class="flex-grow py-4 bg-stone-900 dark:bg-white text-white dark:text-stone-900 rounded-2xl font-black text-[10px] uppercase tracking-widest hover:bg-brand-accent hover:text-white transition-all active:scale-95">Add to Cart</button>
+                    <button class="p-4 bg-stone-50 dark:bg-stone-800 rounded-2xl text-xl hover:bg-red-50 transition-colors">🤍</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="group bg-white dark:bg-stone-900 rounded-[3rem] p-4 border dark:border-stone-800 shadow-sm hover:shadow-2xl transition-all duration-500">
+            <div class="relative aspect-square rounded-[2.5rem] overflow-hidden mb-6 bg-stone-100 dark:bg-stone-800">
+                <img src="assets/Pro Needle Set" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+            </div>
+            <div class="px-4 pb-4">
+                <div class="flex justify-between items-start mb-2">
+                    <h3 class="font-serif font-bold text-xl text-stone-900 dark:text-white">Pro Needle Set</h3>
+                    <span class="text-brand-accent font-black">$12.00</span>
+                </div>
+                <p class="text-xs text-stone-500 dark:text-stone-400 mb-8 leading-relaxed">Precision-coded set of 5 needles: 36 Spiral, 38 Star, and 40 Detail.</p>
+                <div class="flex gap-3">
+                    <button class="flex-grow py-4 bg-stone-900 dark:bg-white text-white dark:text-stone-900 rounded-2xl font-black text-[10px] uppercase tracking-widest hover:bg-brand-accent hover:text-white transition-all active:scale-95">Add to Cart</button>
+                    <button class="p-4 bg-stone-50 dark:bg-stone-800 rounded-2xl text-xl hover:bg-red-50 transition-colors">🤍</button>
+                </div>
+            </div>
+        </div>
+
+       
+
+    </div>
+</div>
+
+        </main>
+    </div>
+
+    <script>
+        // Tab Switching Logic
+        function switchTab(tabId) {
+            // Hide all content
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+
+            // Deactivate all links
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.classList.remove('bg-brand-accent/10', 'text-brand-accent', 'font-bold');
+                link.classList.add('hover:bg-stone-50', 'dark:hover:bg-stone-800');
+            });
+
+            // Show selected content
+            document.getElementById(tabId).classList.add('active');
+
+            // Find clicked button and style it
+            const activeBtn = document.querySelector(`button[onclick="switchTab('${tabId}')"]`);
+            activeBtn.classList.add('bg-brand-accent/10', 'text-brand-accent', 'font-bold');
+            activeBtn.classList.remove('hover:bg-stone-50', 'dark:hover:bg-stone-800');
+
+            // Close sidebar on mobile after switch
+            if (window.innerWidth < 1024) {
+                toggleSidebar();
+            }
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const isClosed = sidebar.style.transform === 'translateX(-100%)' || sidebar.style.transform === '';
+            sidebar.style.transform = isClosed ? 'translateX(0px)' : 'translateX(-100%)';
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const label = document.getElementById('themeLabel');
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                label.innerText = 'Dark';
+            } else {
+                html.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                label.innerText = 'Light';
+            }
+        }
+
+        function toggleDirection() {
+            const html = document.documentElement;
+            const label = document.getElementById('dirLabel');
+            if (html.dir === 'ltr') {
+                html.dir = 'rtl';
+                localStorage.setItem('dir', 'rtl');
+                label.innerText = 'RTL';
+            } else {
+                html.dir = 'ltr';
+                localStorage.setItem('dir', 'ltr');
+                label.innerText = 'LTR';
+            }
+        }
+
+        window.onload = () => {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            const savedDir = localStorage.getItem('dir') || 'ltr';
+            document.documentElement.classList.add(savedTheme);
+            document.documentElement.dir = savedDir;
+            document.getElementById('themeLabel').innerText = savedTheme === 'dark' ? 'Light' : 'Dark';
+            document.getElementById('dirLabel').innerText = savedDir.toUpperCase();
+        };
+    </script>
+</body>
+</html>
