@@ -65,15 +65,22 @@
                             <svg id="eye-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
                         </button>
                     </div>
-                    <div class="flex justify-end mt-2">
-                        <a href="#" class="text-[11px] text-brand-accent font-bold hover:underline">Forgot Password?</a>
-                    </div>
+                  <div class="flex items-center justify-between mt-4">
+    <label class="flex items-center gap-2 cursor-pointer group">
+        <input type="checkbox" 
+               class="w-4 h-4 rounded border-stone-300 dark:border-stone-700 text-brand-accent focus:ring-brand-accent accent-brand-accent transition-all cursor-pointer">
+        <span class="text-xs md:text-sm text-stone-500 dark:text-stone-400 font-medium group-hover:text-stone-700 dark:group-hover:text-stone-200 transition-colors">
+            Remember me
+        </span>
+    </label>
+
+    <a href="#" class="text-[11px] md:text-xs text-brand-accent font-bold hover:text-amber-600 transition-colors tracking-tight">
+        Forgot Password?
+    </a>
+</div>
                 </div>
 
-                <label class="flex items-center gap-3 cursor-pointer py-1">
-                    <input type="checkbox" class="w-5 h-5 rounded-lg accent-brand-accent border-none bg-stone-100 dark:bg-stone-800">
-                    <span class="text-sm text-stone-500 font-medium">Remember me</span>
-                </label>
+               
 
                 <button type="submit" class="w-full py-4 bg-brand-accent text-white rounded-2xl font-bold shadow-lg hover:brightness-110 active:scale-[0.98] transition-all mt-2">
                     Log In

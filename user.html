@@ -53,17 +53,28 @@
     <div class="flex">
         <aside id="sidebar" class="fixed inset-y-0 left-0 z-[60] w-72 bg-white dark:bg-brand-dark border-r dark:border-stone-800 transform -translate-x-full lg:translate-x-0 flex flex-col">
             <div class="p-8">
-                <a href="index.html">
- <div class="flex items-center justify-between mb-10">
-                     <div class="w-9 h-9 md:w-10 md:h-10 bg-brand-accent rounded-full flex items-center justify-center shadow-lg group-hover:rotate-12 transition-transform duration-300">
-                <svg class="w-5 h-5 md:w-6 md:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                </svg>
-            </div>
-                    <h2 class="font-serif font-bold text-2xl italic text-brand-accent">Woolly Wonders</h2>
-                    <button onclick="toggleSidebar()" class="lg:hidden text-stone-400">✕</button>
-                </div>
-                </a>
+               <div class="flex items-center justify-between mb-8 md:mb-10 px-2">
+    
+    <a href="index.html" class="group flex items-center gap-3 md:gap-4 transition-opacity hover:opacity-90">
+        <div class="w-9 h-9 md:w-10 md:h-10 bg-brand-accent rounded-full flex items-center justify-center shadow-lg group-hover:rotate-12 transition-transform duration-300 shrink-0">
+            <svg class="w-5 h-5 md:w-6 md:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+            </svg>
+        </div>
+        
+        <h2 class="font-serif font-bold text-xl md:text-2xl italic text-brand-accent truncate">
+            Woolly Wonders
+        </h2>
+    </a>
+
+    <button onclick="toggleSidebar()" 
+            class="lg:hidden p-2 text-stone-400 hover:text-brand-accent hover:bg-stone-100 dark:hover:bg-stone-800 rounded-xl transition-all active:scale-90"
+            aria-label="Close Sidebar">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+    </button>
+</div>
                
                 
                 <nav id="main-nav" class="space-y-1 overflow-y-auto custom-scrollbar flex-grow pr-2">
@@ -117,28 +128,31 @@
    <section class="relative rounded-[3rem] bg-stone-900 text-white p-8 md:p-12 mb-10 overflow-hidden shadow-2xl group">
     <div class="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/natural-paper.png')] group-hover:scale-110 transition-transform duration-1000"></div>
     
-    <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-8 pt-20 md:pt-32 lg:pt-0">
+    <div class="relative z-10 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-8 pt-20 lg:pt-0">
         
-        <div>
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-accent/20 text-brand-accent text-[9px] font-black uppercase tracking-widest mb-4 border border-brand-accent/30">
-                <span class="w-1.5 h-1.5 rounded-full bg-brand-accent animate-pulse"></span> Studio Member
-            </div>
-            <h2 class="text-3xl md:text-5xl font-serif font-bold mb-3">Welcome back, Srinivas 👋</h2>
-            <p class="text-stone-300 font-light max-w-md">Your creative energy is at an all-time high this week. Ready to finish that fox?</p>
+    <div class="w-full lg:w-auto">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-accent/20 text-brand-accent text-[9px] font-black uppercase tracking-widest mb-4 border border-brand-accent/30">
+            <span class="w-1.5 h-1.5 rounded-full bg-brand-accent animate-pulse"></span> Studio Member
         </div>
+        <h2 class="text-3xl md:text-5xl font-serif font-bold mb-3 text-white">Welcome back, Srinivas 👋</h2>
+        <p class="text-stone-300 font-light max-w-md text-sm md:text-base">Your creative energy is at an all-time high this week. Ready to finish that fox?</p>
+    </div>
+    
+    <div class="grid grid-cols-2 gap-4 w-full md:max-w-md lg:w-auto">
         
-        <div class="flex gap-4 w-full md:w-auto overflow-x-auto pb-4 md:pb-0">
-            <div class="bg-white/10 backdrop-blur-md p-5 rounded-[2rem] border border-white/10 text-center min-w-[120px] hover:bg-white/20 transition-all cursor-default">
-                <span class="block text-3xl font-bold mb-1">4</span>
-                <span class="text-[9px] uppercase tracking-[0.2em] opacity-60">Active Courses</span>
-            </div>
-            <div class="bg-brand-accent p-5 rounded-[2rem] text-center min-w-[120px] shadow-xl shadow-amber-600/20 hover:scale-105 transition-all cursor-default">
-                <span class="block text-3xl font-bold mb-1">82%</span>
-                <span class="text-[9px] uppercase tracking-[0.2em] text-white/80">Skill Level</span>
-            </div>
+        <div class="bg-white/10 backdrop-blur-md p-5 rounded-[2rem] border border-white/10 text-center hover:bg-white/20 transition-all cursor-default flex flex-col justify-center items-center">
+            <span class="block text-2xl md:text-3xl font-bold mb-1 text-white">4</span>
+            <span class="text-[8px] md:text-[9px] uppercase tracking-[0.2em] opacity-60 text-white leading-tight">Active Courses</span>
+        </div>
+
+        <div class="bg-brand-accent p-5 rounded-[2rem] text-center shadow-xl shadow-amber-600/20 hover:scale-105 transition-all cursor-default flex flex-col justify-center items-center">
+            <span class="block text-2xl md:text-3xl font-bold mb-1 text-white">82%</span>
+            <span class="text-[8px] md:text-[9px] uppercase tracking-[0.2em] text-white/80 leading-tight">Skill Level</span>
         </div>
 
     </div>
+
+</div>
 </section>
 
     <div class="grid grid-cols-1 xl:grid-cols-3 gap-8">
@@ -425,26 +439,39 @@
             <div class="relative">
                 <div class="absolute left-8 top-0 bottom-0 w-1 bg-stone-100 dark:bg-stone-800 rounded-full"></div>
 
-                <div class="relative pl-20 mb-12">
-                    <div class="absolute left-4 top-0 w-8 h-8 bg-green-500 rounded-full border-4 border-white dark:border-stone-950 z-10 flex items-center justify-center text-[10px] text-white">✓</div>
-                    <div class="bg-white dark:bg-stone-900 p-8 rounded-[3rem] border dark:border-stone-800 shadow-sm">
-                        <div class="flex justify-between items-start mb-4">
-                            <h3 class="text-xl font-serif font-bold text-stone-900 dark:text-white">Foundation Skills</h3>
-                            <span class="px-3 py-1 bg-green-100 text-green-600 rounded-lg text-[9px] font-black uppercase tracking-widest">Mastered</span>
-                        </div>
-                        <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
-                            <div class="p-3 bg-stone-50 dark:bg-stone-800 rounded-2xl text-center">
-                                <span class="block text-sm font-bold">Needle Safety</span>
-                            </div>
-                            <div class="p-3 bg-stone-50 dark:bg-stone-800 rounded-2xl text-center">
-                                <span class="block text-sm font-bold">Basic Shapes</span>
-                            </div>
-                            <div class="p-3 bg-stone-50 dark:bg-stone-800 rounded-2xl text-center">
-                                <span class="block text-sm font-bold">Wool Selection</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+               <div class="relative pl-12 md:pl-20 mb-12 group">
+    
+    <div class="absolute left-7 md:left-8 top-8 bottom-[-3rem] w-[2px] bg-stone-100 dark:bg-stone-800 hidden md:block"></div>
+
+    <div class="absolute left-3 md:left-4 top-0 w-8 h-8 bg-green-500 rounded-full border-4 border-white dark:border-stone-950 z-10 flex items-center justify-center text-[10px] text-white shadow-lg transition-transform group-hover:scale-110">
+        ✓
+    </div>
+
+    <div class="bg-white dark:bg-stone-900 p-6 md:p-8 rounded-[2.5rem] md:rounded-[3rem] border border-stone-100 dark:border-stone-800 shadow-sm hover:shadow-md transition-shadow">
+        
+        <div class="flex flex-col sm:flex-row justify-between items-start gap-3 mb-6">
+            <div>
+                <h3 class="text-lg md:text-xl font-serif font-bold text-stone-900 dark:text-white">Foundation Skills</h3>
+                <p class="text-[10px] text-stone-400 mt-1 uppercase tracking-tighter">Phase 01 Complete</p>
+            </div>
+            <span class="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 rounded-lg text-[8px] md:text-[9px] font-black uppercase tracking-widest whitespace-nowrap">
+                Mastered
+            </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
+            <div class="p-3 bg-stone-50 dark:bg-stone-800/50 rounded-2xl text-center border border-transparent hover:border-brand-accent/20 transition-colors">
+                <span class="block text-xs md:text-sm font-bold text-stone-700 dark:text-stone-300">Needle Safety</span>
+            </div>
+            <div class="p-3 bg-stone-50 dark:bg-stone-800/50 rounded-2xl text-center border border-transparent hover:border-brand-accent/20 transition-colors">
+                <span class="block text-xs md:text-sm font-bold text-stone-700 dark:text-stone-300">Basic Shapes</span>
+            </div>
+            <div class="p-3 bg-stone-50 dark:bg-stone-800/50 rounded-2xl text-center border border-transparent hover:border-brand-accent/20 transition-colors">
+                <span class="block text-xs md:text-sm font-bold text-stone-700 dark:text-stone-300">Wool Selection</span>
+            </div>
+        </div>
+    </div>
+</div>
 
                 <div class="relative pl-20 mb-12">
                     <div class="absolute left-4 top-0 w-8 h-8 bg-brand-accent rounded-full border-4 border-white dark:border-stone-950 z-10 animate-pulse"></div>
@@ -514,57 +541,57 @@
         <button class="pb-4 border-b-2 border-transparent text-stone-400 hover:text-stone-600 font-bold text-sm whitespace-nowrap transition-all">Showcased</button>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
         
-        <div class="group border-2 border-dashed border-stone-200 dark:border-stone-800 rounded-[3rem] flex flex-col items-center justify-center p-8 text-center hover:border-brand-accent hover:bg-brand-accent/5 transition-all cursor-pointer min-h-[450px]">
-            <div class="w-16 h-16 bg-stone-100 dark:bg-stone-800 rounded-full flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">📸</div>
-            <h4 class="font-bold text-stone-900 dark:text-white">Upload Creation</h4>
-            <p class="text-xs text-stone-400 mt-2">Share your latest poke with the studio</p>
-        </div>
-
-        <div class="group bg-white dark:bg-stone-900 rounded-[3rem] overflow-hidden border dark:border-stone-800 shadow-sm hover:shadow-2xl transition-all duration-500 flex flex-col">
-            <div class="relative h-[300px] w-full overflow-hidden">
-                <img src="assets/The Autumn Fox" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
-                <div class="absolute top-6 right-6 px-4 py-1.5 bg-green-500 text-white rounded-xl text-[8px] font-black uppercase tracking-widest shadow-lg">Completed</div>
-            </div>
-            <div class="p-8 flex-grow flex flex-col">
-                <div class="flex justify-between items-start mb-4">
-                    <div>
-                        <h3 class="font-serif font-bold text-xl">The Autumn Fox</h3>
-                        <p class="text-xs text-stone-400 mt-1">Finished on April 12, 2026</p>
-                    </div>
-                    <button class="text-stone-300 hover:text-brand-accent transition-colors">⚙️</button>
-                </div>
-                <p class="text-sm text-stone-500 dark:text-stone-400 line-clamp-2 mb-6">Used Corriedale wool with a 38-star needle. Added custom glass eyes for realism.</p>
-                <div class="flex gap-2 mt-auto">
-                    <button class="flex-1 py-3 bg-stone-50 dark:bg-stone-800 rounded-xl text-[9px] font-black uppercase tracking-widest hover:bg-brand-accent hover:text-white transition-all">Edit Details</button>
-                    <button class="px-4 py-3 bg-stone-50 dark:bg-stone-800 rounded-xl hover:bg-stone-200 dark:hover:bg-stone-700 transition-all">✨ Showcase</button>
-                </div>
-            </div>
-        </div>
-
-        <div class="group bg-white dark:bg-stone-900 rounded-[3rem] overflow-hidden border dark:border-stone-800 shadow-sm hover:shadow-2xl transition-all duration-500 flex flex-col">
-            <div class="grid grid-cols-2 h-[300px] gap-1 p-2">
-                <div class="bg-stone-100 rounded-l-[2rem] overflow-hidden relative">
-                    <img src="assets/Mountain Bluebird" class="w-full h-full object-cover grayscale opacity-50">
-                    <span class="absolute bottom-4 left-4 text-[8px] font-black text-white bg-black/40 px-2 py-1 rounded">BEFORE</span>
-                </div>
-                <div class="bg-stone-100 rounded-r-[2rem] overflow-hidden relative">
-                    <img src="assets/Mountain Bluebird1" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                    <span class="absolute bottom-4 left-4 text-[8px] font-black text-white bg-brand-accent px-2 py-1 rounded">AFTER</span>
-                </div>
-            </div>
-            <div class="p-8 flex-grow flex flex-col">
-                <h3 class="font-serif font-bold text-xl mb-1">Mountain Bluebird</h3>
-                <p class="text-xs text-brand-accent font-black uppercase tracking-widest mb-4">In Progress • 80%</p>
-                <div class="w-full h-1.5 bg-stone-100 dark:bg-stone-800 rounded-full mb-6 overflow-hidden">
-                    <div class="h-full bg-brand-accent rounded-full transition-all duration-1000" style="width: 80%"></div>
-                </div>
-                <button class="w-full py-4 mt-auto bg-stone-900 dark:bg-white text-white dark:text-stone-900 rounded-2xl font-black text-[10px] uppercase tracking-widest transition-all hover:bg-brand-accent hover:text-white">Continue Project</button>
-            </div>
-        </div>
-
+    <div class="group border-2 border-dashed border-stone-200 dark:border-stone-800 rounded-[2.5rem] lg:rounded-[3rem] flex flex-col items-center justify-center p-6 lg:p-8 text-center hover:border-brand-accent hover:bg-brand-accent/5 transition-all cursor-pointer min-h-[400px] lg:min-h-[450px]">
+        <div class="w-14 h-14 lg:w-16 lg:h-16 bg-stone-100 dark:bg-stone-800 rounded-full flex items-center justify-center text-xl lg:text-2xl mb-4 group-hover:scale-110 transition-transform">📸</div>
+        <h4 class="font-bold text-stone-900 dark:text-white text-sm lg:text-base">Upload Creation</h4>
+        <p class="text-[10px] lg:text-xs text-stone-400 mt-2 px-2">Share your latest poke with the studio</p>
     </div>
+
+    <div class="group bg-white dark:bg-stone-900 rounded-[2.5rem] lg:rounded-[3rem] overflow-hidden border dark:border-stone-800 shadow-sm hover:shadow-2xl transition-all duration-500 flex flex-col">
+        <div class="relative h-[220px] lg:h-[300px] w-full overflow-hidden">
+            <img src="assets/The Autumn Fox" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            <div class="absolute top-4 right-4 lg:top-6 lg:right-6 px-3 lg:px-4 py-1.5 bg-green-500 text-white rounded-xl text-[7px] lg:text-[8px] font-black uppercase tracking-widest shadow-lg">Completed</div>
+        </div>
+        <div class="p-6 lg:p-8 flex-grow flex flex-col">
+            <div class="flex justify-between items-start mb-4">
+                <div class="min-w-0">
+                    <h3 class="font-serif font-bold text-lg lg:text-xl truncate">The Autumn Fox</h3>
+                    <p class="text-[10px] lg:text-xs text-stone-400 mt-1">April 12, 2026</p>
+                </div>
+                <button class="text-stone-300 hover:text-brand-accent transition-colors shrink-0 ml-2">⚙️</button>
+            </div>
+            <p class="text-[11px] lg:text-sm text-stone-500 dark:text-stone-400 line-clamp-2 mb-6">Corriedale wool with 38-star needle. Added glass eyes.</p>
+            <div class="flex flex-col sm:flex-row gap-2 mt-auto">
+                <button class="flex-1 py-2.5 lg:py-3 bg-stone-50 dark:bg-stone-800 rounded-xl text-[8px] lg:text-[9px] font-black uppercase tracking-widest hover:bg-brand-accent hover:text-white transition-all">Edit</button>
+                <button class="flex-1 py-2.5 lg:py-3 bg-stone-50 dark:bg-stone-800 rounded-xl text-[8px] lg:text-[9px] font-black uppercase tracking-widest hover:bg-stone-200 dark:hover:bg-stone-700 transition-all">✨ Showcase</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="group bg-white dark:bg-stone-900 rounded-[2.5rem] lg:rounded-[3rem] overflow-hidden border dark:border-stone-800 shadow-sm hover:shadow-2xl transition-all duration-500 flex flex-col">
+        <div class="grid grid-cols-2 h-[220px] lg:h-[300px] gap-1 p-2">
+            <div class="bg-stone-100 rounded-l-[1.8rem] lg:rounded-l-[2rem] overflow-hidden relative">
+                <img src="assets/Mountain Bluebird" class="w-full h-full object-cover grayscale opacity-50">
+                <span class="absolute bottom-3 left-3 text-[7px] lg:text-[8px] font-black text-white bg-black/40 px-2 py-1 rounded">BEFORE</span>
+            </div>
+            <div class="bg-stone-100 rounded-r-[1.8rem] lg:rounded-r-[2rem] overflow-hidden relative">
+                <img src="assets/Mountain Bluebird1" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                <span class="absolute bottom-3 left-3 text-[7px] lg:text-[8px] font-black text-white bg-brand-accent px-2 py-1 rounded">AFTER</span>
+            </div>
+        </div>
+        <div class="p-6 lg:p-8 flex-grow flex flex-col">
+            <h3 class="font-serif font-bold text-lg lg:text-xl mb-1 truncate">Mountain Bluebird</h3>
+            <p class="text-[9px] lg:text-xs text-brand-accent font-black uppercase tracking-widest mb-4">Progress • 80%</p>
+            <div class="w-full h-1 bg-stone-100 dark:bg-stone-800 rounded-full mb-6 overflow-hidden">
+                <div class="h-full bg-brand-accent rounded-full transition-all duration-1000" style="width: 80%"></div>
+            </div>
+            <button class="w-full py-3.5 lg:py-4 mt-auto bg-stone-900 dark:bg-white text-white dark:text-stone-900 rounded-2xl font-black text-[9px] lg:text-[10px] uppercase tracking-widest transition-all hover:bg-brand-accent hover:text-white">Continue Project</button>
+        </div>
+    </div>
+
+</div>
 </div>
             <div id="community" class="tab-content">
     <div class="flex flex-col xl:flex-row gap-10">
