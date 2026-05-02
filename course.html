@@ -208,7 +208,6 @@
                     Beginner Needle <br>
                     <span class="italic text-brand-accent relative inline-block">
                         Felting
-                        <svg class="absolute -bottom-2 left-0 w-full h-3 text-brand-accent/20" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 5 Q 25 0 50 5 T 100 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
                     </span>
                     Masterclass
                 </h1>
@@ -229,14 +228,23 @@
 
             <div class="w-full lg:w-1/2 order-1 lg:order-2">
                 <div class="relative group">
-                    <div class="relative z-10 aspect-video md:aspect-square lg:aspect-[4/5] rounded-[4rem] overflow-hidden shadow-2xl border-4 border-stone-50 dark:border-stone-800">
-                       <img src="assets/Beginner Master Kit">
-                        <div class="absolute inset-0 flex items-center justify-center bg-stone-900/10 group-hover:bg-stone-900/30 transition-colors">
-                            <div class="w-20 h-20 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/30 text-white">
-                                <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                            </div>
-                        </div>
-                    </div>
+                   <!-- Video Preview Container -->
+<div class="relative z-10 group aspect-video md:aspect-square lg:aspect-[4/5] rounded-[4rem] overflow-hidden shadow-2xl border-4 border-stone-50 dark:border-stone-800">
+    
+    <!-- The Image: Fixed with object-cover -->
+    <img src="assets/Beginner Master Kit" 
+         alt="Beginner Master Kit Preview" 
+         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+
+    <!-- Play Button Overlay -->
+    <div class="absolute inset-0 flex items-center justify-center bg-stone-900/10 group-hover:bg-stone-900/30 transition-colors cursor-pointer">
+        <div class="w-20 h-20 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/30 text-white shadow-xl transition-transform duration-300 group-hover:scale-110">
+            <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z"/>
+            </svg>
+        </div>
+    </div>
+</div>
 
                     <div class="absolute -bottom-6 -right-6 md:right-10 bg-white dark:bg-stone-900 p-6 rounded-[2.5rem] shadow-2xl z-20 flex items-center gap-4 border border-stone-50 dark:border-stone-800">
                         <div class="text-2xl">📽️</div>
