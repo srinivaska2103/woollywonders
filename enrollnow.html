@@ -102,21 +102,34 @@
 </script>
 
     <div class="flex items-center space-x-2 md:space-x-3 rtl:space-x-reverse">
-        <div class="flex items-center bg-stone-100 dark:bg-stone-800 rounded-full p-1">
-            <button onclick="toggleDarkMode()" class="p-2 rounded-full hover:bg-white dark:hover:bg-stone-700 text-stone-600 dark:text-stone-300 transition-all" title="Toggle Theme">
-                <svg id="theme-icon" class="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path></svg>
-            </button>
-            <button onclick="toggleDirection()" class="text-[10px] font-black px-2 py-1 rounded-full hover:bg-white dark:hover:bg-stone-700 transition-all" id="dir-label">LTR</button>
-        </div>
+       <!-- Visible only on desktop (1024px+) -->
+<div class="hidden lg:flex items-center bg-stone-100 dark:bg-stone-800 rounded-full p-1">
+    <!-- Theme Toggle -->
+    <button onclick="toggleDarkMode()" 
+            class="p-2 rounded-full hover:bg-white dark:hover:bg-stone-700 text-stone-600 dark:text-stone-300 transition-all" 
+            title="Toggle Theme">
+        <svg id="theme-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path>
+        </svg>
+    </button>
+    
+    <!-- Direction Toggle -->
+    <button onclick="toggleDirection()" 
+            class="text-[10px] font-black px-2 py-1 rounded-full hover:bg-white dark:hover:bg-stone-700 transition-all text-stone-600 dark:text-stone-300" 
+            id="dir-label">
+        LTR
+    </button>
+</div>
 
-        <div class="hidden sm:flex items-center gap-2 lg:gap-3">
-            <a href="login.html" class="text-xs lg:text-sm font-bold px-4 lg:px-5 py-2 rounded-full border-2 border-stone-200 dark:border-stone-700 hover:border-brand-accent hover:text-brand-accent transition-all">
-                Login
-            </a>
-            <a href="enrollnow.html" class="bg-brand-accent text-white px-4 lg:px-6 py-2 rounded-full text-xs lg:text-sm font-bold shadow-lg shadow-amber-600/20 hover:bg-amber-700 hover:-translate-y-0.5 transition-all whitespace-nowrap">
-                Enroll Now
-            </a>
-        </div>
+        <!-- Visible strictly on desktop (1024px+) -->
+<div class="hidden lg:flex items-center gap-2 lg:gap-3">
+    <a href="login.html" class="text-xs lg:text-sm font-bold px-4 lg:px-5 py-2 rounded-full border-2 border-stone-200 dark:border-stone-700 hover:border-brand-accent hover:text-brand-accent transition-all">
+        Login
+    </a>
+    <a href="enrollnow.html" class="bg-brand-accent text-white px-4 lg:px-6 py-2 rounded-full text-xs lg:text-sm font-bold shadow-lg shadow-amber-600/20 hover:bg-amber-700 hover:-translate-y-0.5 transition-all whitespace-nowrap">
+        Enroll Now
+    </a>
+</div>
 
         <button onclick="toggleMobileMenu()" class="lg:hidden p-2 text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800 rounded-lg transition-colors">
             <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
@@ -143,10 +156,40 @@
         </a>
     </div>
 
-    <div class="grid grid-cols-2 gap-4 pt-4">
-        <a href="login.html" class="text-center py-4 bg-stone-100 dark:bg-white/5 text-stone-900 dark:text-white rounded-2xl font-bold text-sm transition-all active:scale-95">Login</a>
-        <a href="enrollnow.html" class="text-center py-4 bg-brand-accent text-white rounded-2xl font-bold text-sm shadow-lg shadow-amber-600/20 transition-all active:scale-95">Enroll Now</a>
+   <!-- Grid container: Stacked on small screens, 2 columns on larger mobile/tablet -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+    <!-- Login Button -->
+    <a href="login.html" class="flex-1 text-center py-4 bg-stone-100 dark:bg-white/5 text-stone-900 dark:text-white rounded-2xl font-bold text-sm transition-all active:scale-95 border border-transparent dark:border-stone-800">
+        Login
+    </a>
+
+    <!-- Enroll Button -->
+    <a href="enrollnow.html" class="flex-1 text-center py-4 bg-brand-accent text-white rounded-2xl font-bold text-sm shadow-lg shadow-amber-600/20 transition-all active:scale-95">
+        Enroll Now
+    </a>
+
+    <!-- Utility Bar: Spans full width and aligns toggles -->
+    <div class="sm:col-span-2 flex items-center justify-between bg-stone-100/50 dark:bg-stone-900/50 rounded-2xl p-2 border border-stone-200 dark:border-stone-800 mt-2">
+        <span class="text-[10px] font-black uppercase tracking-widest text-stone-400 ml-3">Quick Settings</span>
+        
+        <div class="flex items-center gap-1 bg-white dark:bg-stone-800 rounded-xl p-1 shadow-sm">
+            <!-- Theme Toggle -->
+            <button onclick="toggleDarkMode()" class="p-2 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-700 text-stone-600 dark:text-stone-300 transition-all" title="Toggle Theme">
+                <svg id="theme-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                    <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path>
+                </svg>
+            </button>
+            
+            <!-- Separator -->
+            <div class="w-[1px] h-4 bg-stone-200 dark:bg-stone-700 mx-1"></div>
+            
+            <!-- Direction Toggle -->
+            <button onclick="toggleDirection()" class="text-[10px] font-black px-3 py-1.5 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-700 text-stone-600 dark:text-stone-300 transition-all" id="dir-label">
+                LTR
+            </button>
+        </div>
     </div>
+</div>
 </div>
 <script>
     document.addEventListener("DOMContentLoaded", function() {
